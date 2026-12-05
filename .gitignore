@@ -20,7 +20,7 @@ compile_commands.json
 .cache/
 *.swp
 
-# kernel module build outputs (linux-device-drivers/*/kernel)
+# kernel module build outputs (linux/device-drivers/*/kernel)
 *.ko
 *.mod
 *.mod.c
@@ -29,3 +29,16 @@ compile_commands.json
 Module.symvers
 modules.order
 .tmp_versions/
+
+# upstream repos cloned by scripts/sync-upstream.sh (never committed)
+robotics/*/upstream/
+robotics/ros2/ws/build/
+robotics/ros2/ws/install/
+robotics/ros2/ws/log/
+robotics/reinforcement-learning/work/**/runs/
+robotics/reinforcement-learning/work/**/checkpoints/
+robotics/reinforcement-learning/work/**/*.pt
+robotics/reinforcement-learning/work/**/*.zip
+
+# course videos downloaded by scripts/fetch-videos.sh (personal offline copies, never committed)
+robotics/*/videos/

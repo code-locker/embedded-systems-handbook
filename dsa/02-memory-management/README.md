@@ -327,7 +327,7 @@ it off for one run; gdb turns it off by default (`set disable-randomization`).
 **Going deeper** — page tables (4 levels on x86_64/arm64 with 4 KiB pages),
 the TLB, minor vs major faults, copy-on-write after `fork`, huge pages, and the
 kernel side of all of this are in the Linux-internals track:
-[linux-internals/14-virtual-memory](../../linux-internals/14-virtual-memory/README.md).
+[linux/internals/14-virtual-memory](../../linux/internals/14-virtual-memory/README.md).
 What you need here: *a virtual address is translated page by page to a
 physical frame; unmapped or permission-violating accesses fault; the kernel
 fills pages lazily.*

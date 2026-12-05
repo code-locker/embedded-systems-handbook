@@ -1,0 +1,2 @@
+# <name> <git-url>  — cloned into ./upstream/<name> by scripts/sync-upstream.sh
+introduction-to-ros  https://github.com/ShawnHymel/introduction-to-ros.git

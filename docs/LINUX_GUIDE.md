@@ -2,9 +2,9 @@
 
 This is the guide for the two Linux tracks:
 
-- [linux-internals/](../linux-internals/README.md): 17 lessons in user space
+- [linux/internals/](../linux/internals/README.md): 17 lessons in user space
   (system calls, threads and locks, IPC, memory, real time, fast I/O).
-- [linux-device-drivers/](../linux-device-drivers/README.md): 10 lessons in
+- [linux/device-drivers/](../linux/device-drivers/README.md): 10 lessons in
   the kernel (modules up to real GPIO/I2C/SPI/DMA drivers on the BeagleBone
   AI-64).
 
@@ -77,7 +77,7 @@ make drivers-clean
 ### The board (needed from drivers phase 1 onwards)
 - A BeagleBone AI-64 running the kernel from the `beaglebone-ai64` workspace.
   Build modules for it with the `KDIR=`/`CROSS_COMPILE=` command in
-  [linux-device-drivers/README.md](../linux-device-drivers/README.md).
+  [linux/device-drivers/README.md](../linux/device-drivers/README.md).
 - A serial console cable (you will want it the first time a module oopses).
 - For phase 3: a push button and resistor, jumper wires, and optionally an
   I2C sensor or EEPROM.
@@ -97,10 +97,10 @@ Do this for every lesson, in order:
    diagrams yourself on paper.
 2. **Run** each program from section 8 ("Files in this lesson"):
    ```bash
-   make run P=linux-internals/03-mutexes-and-deadlock/c/01_mutex_basics.c
-   make run P=linux-internals/03-mutexes-and-deadlock/c/01_mutex_basics.c SAN=tsan
+   make run P=linux/internals/03-mutexes-and-deadlock/c/01_mutex_basics.c
+   make run P=linux/internals/03-mutexes-and-deadlock/c/01_mutex_basics.c SAN=tsan
    ```
-   Kernel lessons: build with `make -C linux-device-drivers/<lesson>/kernel`,
+   Kernel lessons: build with `make -C linux/device-drivers/<lesson>/kernel`,
    copy to the board, `insmod`, read `dmesg`, run the `user/` program,
    `rmmod`.
 3. **Break it.** Remove a lock, swap two lines, drop a `copy_from_user`. Watch

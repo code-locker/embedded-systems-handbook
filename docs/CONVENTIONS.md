@@ -15,9 +15,9 @@ dsa/NN-topic/
     ├── 01_<name>.cpp
     └── ...
 
-linux-internals/NN-topic/   same shape as dsa/: README.md + c/ + cpp/
+linux/internals/NN-topic/   same shape as dsa/: README.md + c/ + cpp/
 
-linux-device-drivers/NN-topic/
+linux/device-drivers/NN-topic/
 ├── README.md
 ├── kernel/            out-of-tree module(s) + Kbuild Makefile (KDIR=..., `make drivers`)
 └── user/              user-space programs that talk to the module (need it loaded)
@@ -40,7 +40,7 @@ gstreamer/NN-topic/
    and runs clean under AddressSanitizer + UndefinedBehaviorSanitizer, with no
    leaks. Exception: files named `*_bug.c` / `*_bug.cpp` are *intentionally*
    broken for debugging lessons; their header says which tool finds the bug.
-   `linux-internals/` programs must *also* be clean under ThreadSanitizer
+   `linux/internals/` programs must *also* be clean under ThreadSanitizer
    (`make run P=... SAN=tsan`, `make test-tsan`), finish in a few seconds
    even under TSan, never hang (timeouts / `alarm()` watchdogs), and use
    per-run unique IPC names (include `getpid()`) that they clean up.
@@ -87,3 +87,19 @@ Sections in this order:
     able to rebuild from memory. Review these cards using the schedule in
     [LEARNING_METHOD.md](LEARNING_METHOD.md).
 11. **Self-test questions**: questions you answer out loud without looking.
+
+## Lab-guide tracks (embedded-linux, ldd1, robotics)
+
+Their code runs on the board, in a ROS 2 container or on a GPU, so `make test`
+cannot run it. Their lessons are **lab guides**: README only, with *what and
+why*, hands-on steps, board labs, exercises and a recall card. Board code is
+written by the learner as an application in the
+[beaglebone-ai64](https://github.com/code-locker/beaglebone-ai64) repo.
+
+## Upstream code is never copied in
+
+A track that studies someone else's repo lists it in `<track>/upstream.list`.
+`scripts/sync-upstream.sh <track>` clones it into `<track>/upstream/`, which is
+git-ignored, and fast-forwards it to the latest upstream commit on every run.
+Nothing in `upstream/` is edited or committed; your work lives next to it
+(`ws/`, `work/`, `learning/`). Course videos are linked from lessons; `scripts/fetch-videos.sh` keeps offline copies in the git-ignored `<track>/videos/`.
