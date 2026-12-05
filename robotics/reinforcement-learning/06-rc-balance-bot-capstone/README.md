@@ -1,7 +1,7 @@
 # RL · 06 — AI-powered RC balance bot (capstone)
 
-**Watch first:**
-- [Part 6: AI-Powered RC Balance Bot](https://www.youtube.com/watch?v=0VQMQIoELYc&list=PLYExBrZNJeQg)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/reinforcement-learning` once):
+- [Part 6: AI-Powered RC Balance Bot](https://www.youtube.com/watch?v=0VQMQIoELYc&list=PLYExBrZNJeQg) · [▶ local copy](../videos/06-Reinforcement_Learning_for_Robotics_Part_6_-_AI-Powered_RC_Balance_Bot_DigiKey.mp4)
 
 ## Why this exists
 Put it together: a radio-controlled robot driven by a learned policy, tested end to end.

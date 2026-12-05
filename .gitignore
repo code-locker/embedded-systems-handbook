@@ -20,7 +20,7 @@ compile_commands.json
 .cache/
 *.swp
 
-# kernel module build outputs (linux-device-drivers/*/kernel)
+# kernel module build outputs (linux/device-drivers/*/kernel)
 *.ko
 *.mod
 *.mod.c

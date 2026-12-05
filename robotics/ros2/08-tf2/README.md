@@ -1,8 +1,8 @@
 # ROS 2 · 08 — TF2: coordinate frames, broadcasters and listeners
 
-**Watch first:**
-- [Part 10: Getting Started with TF2 and Turtlesim](https://www.youtube.com/watch?v=vhOcafj1otk&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
-- [Part 11: TF2 Broadcasters and Listeners](https://www.youtube.com/watch?v=4bW7UxwGjl8&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 10: Getting Started with TF2 and Turtlesim](https://www.youtube.com/watch?v=vhOcafj1otk&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/10-Introduction_to_ROS_Part_10_-_Getting_Started_with_TF2_and_Turtlesim_DigiKey.mp4)
+- [Part 11: TF2 Broadcasters and Listeners](https://www.youtube.com/watch?v=4bW7UxwGjl8&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/11-Introduction_to_ROS_Part_11_-_TF2_Broadcasters_and_Listeners_Digikey.mp4)
 
 ## Why this exists
 Every sensor sees the world from its own frame. TF2 keeps a time-stamped tree of transforms so you can ask "where is the camera's detection in the map frame, at the time the image was taken?"

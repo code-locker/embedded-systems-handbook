@@ -1,6 +1,6 @@
 ---
 name: add-lesson
-description: Write a new lesson (or add/change a program in one) in any track of the embedded-systems-handbook — dsa/, linux-internals/, linux-device-drivers/, gstreamer/ — following docs/CONVENTIONS.md, verify every program with the sanitizers, and link it from the track README and docs/ROADMAP.md. Use when asked to add a topic, check whether a topic is covered, extend a lesson, or fix a lesson program.
+description: Write a new lesson (or add/change a program in one) in any track of the embedded-systems-handbook — dsa/, linux/internals/, linux/device-drivers/, gstreamer/ — following docs/CONVENTIONS.md, verify every program with the sanitizers, and link it from the track README and docs/ROADMAP.md. Use when asked to add a topic, check whether a topic is covered, extend a lesson, or fix a lesson program.
 ---
 
 # Add a lesson
@@ -8,7 +8,7 @@ description: Write a new lesson (or add/change a program in one) in any track of
 ## 1. Is it already covered?
 
 ```bash
-grep -rliE '<keyword>|<api_name>' --include=*.md --include=*.c --include=*.cpp dsa linux-internals linux-device-drivers gstreamer
+grep -rliE '<keyword>|<api_name>' --include=*.md --include=*.c --include=*.cpp dsa linux gstreamer robotics
 ```
 
 If it is partly covered, extend that lesson or cross-link it instead of
@@ -21,8 +21,8 @@ duplicating it. For example, the lock-free SPSC ring lives in
 | Topic | Goes in | Built/tested by |
 |---|---|---|
 | data structure / algorithm | `dsa/NN-topic/{c,cpp}/` | `make test` (ASan+UBSan) |
-| user-space OS: threads, locks, IPC, memory, scheduling | `linux-internals/NN-topic/{c,cpp}/` | `make test` + `make test-tsan` |
-| kernel code | `linux-device-drivers/NN-topic/{kernel,user}/` | `make drivers` (build only), see `kernel-module-lesson` |
+| user-space OS: threads, locks, IPC, memory, scheduling | `linux/internals/NN-topic/{c,cpp}/` | `make test` + `make test-tsan` |
+| kernel code | `linux/device-drivers/NN-topic/{kernel,user}/` | `make drivers` (build only), see `kernel-module-lesson` |
 | GStreamer | `gstreamer/NN-topic/` | `make test-gst` |
 | aarch64 asm / ARM specifics | `arm-architecture/` | `make arm` (cross, run on board) |
 | UART/I2C/SPI/CAN/TCP | `protocols/` | `make test` |
@@ -53,7 +53,7 @@ For `*_bug` programs, confirm the named tool really reports the bug
 
 ## 5. Link it
 
-- Add a row in the track README (`dsa/README.md`, `linux-internals/README.md`, …).
+- Add a row in the track README (`dsa/README.md`, `linux/internals/README.md`, …).
 - Add a checkbox row in `docs/ROADMAP.md`.
 - If the track itself is new, add it to the root `README.md` table and layout, and to `docs/CONVENTIONS.md`.
 

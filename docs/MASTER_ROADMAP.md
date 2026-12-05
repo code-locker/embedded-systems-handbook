@@ -11,10 +11,10 @@ lessons; [ROADMAP.md](ROADMAP.md) has the checkboxes and review dates.
 |---|---|---|---|
 | A. DSA in C/C++ | [dsa/](../dsa/README.md) | — | PC (`make run`) |
 | B. GStreamer | [gstreamer/](../gstreamer/README.md) | — | PC, then the board |
-| C. Linux internals | [linux-internals/](../linux-internals/README.md) | — | PC, then the board |
-| D. Linux device drivers | [linux-device-drivers/](../linux-device-drivers/README.md) | — (concepts) | build on PC, load on the board |
-| E. Embedded Linux | [embedded-linux/](../embedded-linux/README.md) | FastBit *Embedded Linux Step by Step* | BeagleBone AI-64 |
-| F. LDD1 labs | [ldd1/](../ldd1/README.md) | FastBit *LDD1* | BeagleBone AI-64 |
+| C. Linux internals | [linux/internals/](../linux/internals/README.md) | — | PC, then the board |
+| D. Linux device drivers | [linux/device-drivers/](../linux/device-drivers/README.md) | — (concepts) | build on PC, load on the board |
+| E. Embedded Linux | [linux/embedded-linux-step-by-step-…/](../linux/embedded-linux-step-by-step-using-beaglebone-black/README.md) | FastBit *Embedded Linux Step by Step* | BeagleBone AI-64 |
+| F. LDD1 labs | [linux/linux-device-driver-programming-ldd1/](../linux/linux-device-driver-programming-ldd1/README.md) | FastBit *LDD1* | BeagleBone AI-64 |
 | G. ROS 2 | [robotics/ros2/](../robotics/ros2/README.md) | DigiKey *Introduction to ROS* | container on PC + the board |
 | H. Reinforcement learning | [robotics/reinforcement-learning/](../robotics/reinforcement-learning/README.md) | DigiKey *RL for Robotics* | PC / GPU + a balance bot |
 | I. Microduck | [robotics/microduck/](../robotics/microduck/README.md) | pollen-robotics/microduck | GPU PC + simulator + robot |
@@ -100,8 +100,8 @@ configured boots the board.
 
 ### Phase 3 — kernel drivers + LDD1 (weeks 16–24)
 
-Concepts from [linux-device-drivers](../linux-device-drivers/README.md), then
-the matching [LDD1](../ldd1/README.md) lab on the board, lesson by lesson:
+Concepts from [linux-device-drivers](../linux/device-drivers/README.md), then
+the matching [LDD1](../linux/linux-device-driver-programming-ldd1/README.md) lab on the board, lesson by lesson:
 
 | Weeks | Concepts | LDD1 course sections | Lab on the board |
 |---|---|---|---|

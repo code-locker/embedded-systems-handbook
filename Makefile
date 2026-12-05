@@ -6,11 +6,11 @@
 #      dsa/01-pointers/c/01_pointer_basics.c  ->  build/dsa/01-pointers/c/01_pointer_basics
 #
 #  Common commands:
-#      make                 build all host examples: dsa/, linux-internals/, protocols/
+#      make                 build all host examples: dsa/, linux/internals/, protocols/
 #                           (debug + AddressSanitizer/UBSan)
 #      make gst             build all GStreamer examples (needs gstreamer dev pkgs)
 #      make arm             cross-compile arm-architecture/ for aarch64 (run on the board)
-#      make drivers         build linux-device-drivers/ kernel modules (KDIR=... for the board)
+#      make drivers         build linux/device-drivers/ kernel modules (KDIR=... for the board)
 #      make test            build + run every host example (each one self-checks)
 #      make test-gst        build + run every GStreamer example (headless)
 #      make run P=dsa/06-linked-lists/c/01_singly_linked_list.c
@@ -19,7 +19,7 @@
 #      make SAN=tsan        build with ThreadSanitizer instead of ASan/UBSan
 #                           (data races, lock-order inversions); `make run` then
 #                           runs the program with ASLR off, which TSan needs
-#      make test-tsan       build + run every linux-internals/ program under TSan
+#      make test-tsan       build + run every linux/internals/ program under TSan
 #      make OPT=1           build optimised (-O2), e.g. for benchmarks
 #      make clean
 #
@@ -75,11 +75,11 @@ FLAGS_STAMP := $(BUILD)/.flags
 $(shell mkdir -p $(BUILD); echo '$(FLAGS_ID)' | cmp -s - $(FLAGS_STAMP) || echo '$(FLAGS_ID)' > $(FLAGS_STAMP))
 
 # ---- host programs: built and run on this PC ---------------------------------
-HOST_DIRS := dsa linux-internals protocols
+HOST_DIRS := dsa linux/internals protocols
 DSA_C    := $(shell find $(HOST_DIRS) -name '*.c'   2>/dev/null | sort)
 DSA_CXX  := $(shell find $(HOST_DIRS) -name '*.cpp' 2>/dev/null | sort)
 DSA_BINS := $(addprefix $(BUILD)/,$(DSA_C:.c=) $(DSA_CXX:.cpp=))
-LI_BINS  := $(filter $(BUILD)/linux-internals/%,$(DSA_BINS))
+LI_BINS  := $(filter $(BUILD)/linux/internals/%,$(DSA_BINS))
 
 # ---- ARM (aarch64) programs: cross-compiled, run on the BeagleBone AI-64 -----
 CROSS     ?= aarch64-linux-gnu-
@@ -91,8 +91,8 @@ ARM_FLAGS := -O1 -g -static -Wall -Wextra
 #   <lesson>/kernel/  : out-of-tree module, built with Kbuild against KDIR
 #   <lesson>/user/    : user-space test programs (need the module loaded to run)
 KDIR      ?= /lib/modules/$(shell uname -r)/build
-DRV_KDIRS := $(sort $(dir $(shell find linux-device-drivers -path '*/kernel/Makefile' 2>/dev/null)))
-DRV_USER  := $(shell find linux-device-drivers -path '*/user/*.c' 2>/dev/null | sort)
+DRV_KDIRS := $(sort $(dir $(shell find linux/device-drivers -path '*/kernel/Makefile' 2>/dev/null)))
+DRV_USER  := $(shell find linux/device-drivers -path '*/user/*.c' 2>/dev/null | sort)
 DRV_UBINS := $(addprefix $(BUILD)/,$(DRV_USER:.c=))
 
 # ---- GStreamer sources ------------------------------------------------------
@@ -143,7 +143,7 @@ drivers: $(DRV_UBINS)
 drivers-clean:
 	@for d in $(DRV_KDIRS); do $(MAKE) -C $$d KDIR=$(KDIR) clean; done
 
-$(BUILD)/linux-device-drivers/%: linux-device-drivers/%.c $(FLAGS_STAMP)
+$(BUILD)/linux/device-drivers/%: linux/device-drivers/%.c $(FLAGS_STAMP)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
 
@@ -177,7 +177,7 @@ test-gst: gst
 test-tsan:
 	@$(MAKE) --no-print-directory SAN=tsan BUILD=$(BUILD)/tsan internals
 	@TSAN_OPTIONS="halt_on_error=1 second_deadlock_stack=1" \
-	  setarch $(shell uname -m) -R ./scripts/run-all.sh $(BUILD)/tsan/linux-internals
+	  setarch $(shell uname -m) -R ./scripts/run-all.sh $(BUILD)/tsan/linux/internals
 
 # make run P=path/to/file.c  -> build and run that one program
 run:

@@ -1,7 +1,7 @@
 # ROS 2 · 07 — Launch files: starting a whole system
 
-**Watch first:**
-- [Part 9: Launch Files](https://www.youtube.com/watch?v=pAdtyJJdk2A&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 9: Launch Files](https://www.youtube.com/watch?v=pAdtyJJdk2A&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/09-Introduction_to_ROS_Part_9_-_Launch_Files_DigiKey.mp4)
 
 ## Why this exists
 A robot is ten or more nodes with parameters, remappings and namespaces. A launch file starts them together, reproducibly.

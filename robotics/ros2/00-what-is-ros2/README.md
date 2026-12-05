@@ -1,7 +1,7 @@
 # ROS 2 · 00 — What ROS 2 is, and the development container
 
-**Watch first:**
-- [Part 1: What is the Robot Operating System?](https://www.youtube.com/watch?v=mjrxf8EFSb8&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 1: What is the Robot Operating System?](https://www.youtube.com/watch?v=mjrxf8EFSb8&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/01-Introduction_to_ROS_Part_1_-_What_is_the_Robot_Operating_System_DigiKey.mp4)
 
 ## Why this exists
 A robot is many programs (drivers, estimators, planners, UIs) that must exchange data at different rates, on one or several computers, written in different languages. ROS 2 is the plumbing that lets them find each other and talk, plus the tools to record, replay, visualise and launch them.

@@ -1,13 +1,13 @@
 # ROS 2 · 02 — Publishers and subscribers in Python (rclpy)
 
-**Watch first:**
-- [Part 3: Nodes, Topics, Publishers, and Subscribers with Python](https://www.youtube.com/watch?v=9_AahxDsV6I&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 3: Nodes, Topics, Publishers, and Subscribers with Python](https://www.youtube.com/watch?v=9_AahxDsV6I&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/03-Introduction_to_ROS_Part_3_-_Nodes_Topics_Publishers_and_Subscribers_with_Python_DigiKey.mp4)
 
 ## Why this exists
 Python is the fast way to prototype a node: glue logic, test publishers, data logging, ML inference.
 
 ## Mental model
-A node is an object that owns publishers, subscriptions and timers. `rclpy.spin()` is an **event loop**: it waits on all of them and runs the callback of whichever is ready — the same idea as `epoll` in [linux-internals 13](../../../linux-internals/13-signals-eventfd-and-epoll/README.md).
+A node is an object that owns publishers, subscriptions and timers. `rclpy.spin()` is an **event loop**: it waits on all of them and runs the callback of whichever is ready — the same idea as `epoll` in [linux-internals 13](../../../linux/internals/13-signals-eventfd-and-epoll/README.md).
 
 ```
  Timer(0.5 s) ─► cb: publish(String) ──► /my_topic ──► Subscription cb: log

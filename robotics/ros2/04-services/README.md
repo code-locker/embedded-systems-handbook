@@ -1,8 +1,8 @@
 # ROS 2 · 04 — Services: request and response (Python and C++)
 
-**Watch first:**
-- [Part 5: Services, Requests, and Responses with Python](https://www.youtube.com/watch?v=lxg1QJw5FgM&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
-- [Part 6: Services, Requests, and Responses with C++](https://www.youtube.com/watch?v=zuwU5CKMXh4&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 5: Services, Requests, and Responses with Python](https://www.youtube.com/watch?v=lxg1QJw5FgM&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/05-Introduction_to_ROS_Part_5_-_Services_Requests_and_Responses_with_Python_DigiKey.mp4)
+- [Part 6: Services, Requests, and Responses with C++](https://www.youtube.com/watch?v=zuwU5CKMXh4&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/06-Introduction_to_ROS_Part_6_-_Services_Requests_and_Responses_with_C++_DigiKey.mp4)
 
 ## Why this exists
 Some interactions are questions, not streams: "calibrate now", "what is your config?", "reset the odometry". A service gives one response per request.

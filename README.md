@@ -6,11 +6,11 @@ topics in these tracks:
 | Track | What you learn |
 |---|---|
 | [**DSA**](dsa/README.md) | How the machine really works (compilation, pointers, stack/heap memory, debugging), then every core data structure and algorithm, up to graphs, advanced trees, dynamic programming and system-design structures. |
-| [**Linux internals**](linux-internals/README.md) | System calls and file I/O; concurrency: processes and threads, atomics and memory ordering, mutexes, condition variables, semaphores, spinlocks and futexes, rwlocks/seqlocks/RCU, barriers and thread pools; then pipes, FIFOs, message queues, shared memory, Unix sockets, signals, eventfd and epoll; then virtual memory, real-time scheduling and zero-copy / io_uring. Every program is checked under ThreadSanitizer too. |
-| [**Linux device drivers**](linux-device-drivers/README.md) | Kernel modules from "hello" to real drivers: char devices and ioctl, kernel memory, kernel locking, interrupts and deferred work, sysfs/procfs/debugfs, the device model and device tree, GPIO/I2C/SPI drivers, DMA and mmap, and kernel debugging/tracing, for the BeagleBone AI-64. |
+| [**Linux internals**](linux/internals/README.md) | System calls and file I/O; concurrency: processes and threads, atomics and memory ordering, mutexes, condition variables, semaphores, spinlocks and futexes, rwlocks/seqlocks/RCU, barriers and thread pools; then pipes, FIFOs, message queues, shared memory, Unix sockets, signals, eventfd and epoll; then virtual memory, real-time scheduling and zero-copy / io_uring. Every program is checked under ThreadSanitizer too. |
+| [**Linux device drivers**](linux/device-drivers/README.md) | Kernel modules from "hello" to real drivers: char devices and ioctl, kernel memory, kernel locking, interrupts and deferred work, sysfs/procfs/debugfs, the device model and device tree, GPIO/I2C/SPI drivers, DMA and mmap, and kernel debugging/tracing, for the BeagleBone AI-64. |
 | [**GStreamer**](gstreamer/README.md) | Multimedia pipelines from `gst-launch-1.0` one-liners to C/C++ applications, appsrc/appsink, pad probes, custom elements, network streaming, debugging, zero-copy, and embedded use on the BeagleBone AI-64 (TDA4VM). |
-| [**Embedded Linux**](embedded-linux/README.md) | Labs from FastBit's *Embedded Linux Step by Step*, redone on the BeagleBone AI-64: boot chain (ROM → SPL → TF-A/OP-TEE → U-Boot → kernel), U-Boot shell, building U-Boot and the kernel, device tree overlays, a BusyBox rootfs over TFTP/NFS, GPIO/I2C/SPI/UART from user space, a 16x2 LCD. |
-| [**LDD1 labs**](ldd1/README.md) | FastBit's *Linux Device Driver Programming (LDD1)* mapped onto the driver track, with its driver projects (pcd, multi-device pcd, platform and device-tree drivers, sysfs attributes, a GPIO sysfs driver, an LCD) written from scratch for the AI-64. |
+| [**Embedded Linux**](linux/embedded-linux-step-by-step-using-beaglebone-black/README.md) | Labs from FastBit's *Embedded Linux Step by Step*, redone on the BeagleBone AI-64: boot chain (ROM → SPL → TF-A/OP-TEE → U-Boot → kernel), U-Boot shell, building U-Boot and the kernel, device tree overlays, a BusyBox rootfs over TFTP/NFS, GPIO/I2C/SPI/UART from user space, a 16x2 LCD. |
+| [**LDD1 labs**](linux/linux-device-driver-programming-ldd1/README.md) | FastBit's *Linux Device Driver Programming (LDD1)* mapped onto the driver track, with its driver projects (pcd, multi-device pcd, platform and device-tree drivers, sysfs attributes, a GPIO sysfs driver, an LCD) written from scratch for the AI-64. |
 | [**Robotics**](robotics/README.md) | Three separate tracks: [ROS 2](robotics/ros2/README.md) (DigiKey *Introduction to ROS*, then real-time, cameras, simulation, Nav2), [reinforcement learning](robotics/reinforcement-learning/README.md) (DigiKey *RL for Robotics*: MuJoCo, PPO, sim-to-real, then GPU training and deploying a policy), and the [microduck](robotics/microduck/README.md) learning path against the latest pollen-robotics code. |
 
 More tracks are on the way, each arriving as its own PR: **ARM architecture**
@@ -29,7 +29,7 @@ sudo apt install build-essential gdb valgrind \
      gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
 
 make test                 # build + run every DSA program (ASan + UBSan on)
-make test-tsan            # linux-internals again under ThreadSanitizer (races, deadlocks)
+make test-tsan            # linux/internals again under ThreadSanitizer (races, deadlocks)
 make test-gst             # build + run every GStreamer program (headless)
 
 # one program at a time (this is how you study):
@@ -79,12 +79,13 @@ More in [docs/SETUP.md](docs/SETUP.md).
 │   ├── 17-dynamic-programming
 │   ├── 18-bit-manipulation  incl. embedded register manipulation
 │   └── 19-system-design-structures  LRU, pools, timer wheels, rate limiters
-├── linux-internals/         00-syscalls-and-file-io … 16-zero-copy-and-async-io
-├── linux-device-drivers/    00-kernel-module-basics … 09-kernel-debugging-and-tracing
 ├── gstreamer/
 │   ├── 00-concepts … 14-embedded-tda4vm
-├── embedded-linux/          00-boot-sequence … 10-lcd-16x2-application (board labs)
-├── ldd1/                    FastBit LDD1 course map + driver labs L1–L7
+├── linux/                   everything Linux (order: linux/README.md)
+│   ├── internals/           00-syscalls-and-file-io … 16-zero-copy-and-async-io
+│   ├── device-drivers/      00-kernel-module-basics … 09-kernel-debugging-and-tracing
+│   ├── embedded-linux-step-by-step-using-beaglebone-black/   FastBit course: board labs 00–10
+│   └── linux-device-driver-programming-ldd1/                 FastBit course: map + driver labs L1–L7
 ├── robotics/
 │   ├── ros2/                NN-lessons, ws/ (your packages), upstream/ (course repo, ignored)
 │   ├── reinforcement-learning/  NN-lessons, work/ (yours), upstream/ (course repo, ignored)

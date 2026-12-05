@@ -1,7 +1,7 @@
 # ROS 2 · 03 — Publishers and subscribers in C++ (rclcpp)
 
-**Watch first:**
-- [Part 4: Nodes, Topics, Publishers, and Subscribers with C++](https://www.youtube.com/watch?v=g4iY2EZ1KR8&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 4: Nodes, Topics, Publishers, and Subscribers with C++](https://www.youtube.com/watch?v=g4iY2EZ1KR8&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/04-Intro_to_ROS_Part_4_-_Nodes_Topics_Publishers_and_Subscribers_with_C++_DigiKey.mp4)
 
 ## Why this exists
 Drivers, control loops and anything with a deadline are written in C++: no GIL, predictable latency, zero-copy options. This is where your C++ and Linux internals tracks pay off.
@@ -33,7 +33,7 @@ packages in [`../ws/src/`](../ws/README.md) here.
 
 ## Exercises
 1. Write a latency probe: publisher stamps `now()`, subscriber logs `now() - stamp` percentiles every second.
-2. Repeat on the board with `SCHED_FIFO` (`chrt -f 80`) and with a stress load (`stress-ng --cpu 2`). Compare with [linux-internals 15](../../../linux-internals/15-scheduling-and-real-time/README.md).
+2. Repeat on the board with `SCHED_FIFO` (`chrt -f 80`) and with a stress load (`stress-ng --cpu 2`). Compare with [linux-internals 15](../../../linux/internals/15-scheduling-and-real-time/README.md).
 3. Turn the two nodes into components and load them into one `component_container`.
 
 ## Remember forever

@@ -1,7 +1,7 @@
 # RL · 05 — Adding commands to the agent
 
-**Watch first:**
-- [Part 5: Adding Commands to the Agent](https://www.youtube.com/watch?v=Ia0tEEp-rfU&list=PLYExBrZNJeQg)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/reinforcement-learning` once):
+- [Part 5: Adding Commands to the Agent](https://www.youtube.com/watch?v=Ia0tEEp-rfU&list=PLYExBrZNJeQg) · [▶ local copy](../videos/05-Reinforcement_Learning_for_Robotics_Part_5_-_Adding_Commands_to_the_Agent_DigiKey.mp4)
 
 ## Why this exists
 A balancing robot that cannot be told where to go is a demo. Command conditioning adds a target (velocity, turn rate) to the observation and the reward, so one policy follows commands.

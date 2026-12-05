@@ -1,7 +1,7 @@
 # RL · 03 — Deploy the policy to the real robot (sim-to-real)
 
-**Watch first:**
-- [Part 3: Deploy AI Agent to Real Robot (Sim-to-Real)](https://www.youtube.com/watch?v=fxOGWDcZCX4&list=PLYExBrZNJeQg)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/reinforcement-learning` once):
+- [Part 3: Deploy AI Agent to Real Robot (Sim-to-Real)](https://www.youtube.com/watch?v=fxOGWDcZCX4&list=PLYExBrZNJeQg) · [▶ local copy](../videos/03-Reinforcement_Learning_for_Robotics_Part_3_-_Deploy_AI_Agent_to_Real_Robot_Sim-to-Real_DigiKey.mp4)
 
 ## Why this exists
 A policy is only useful on hardware. Deployment means exporting the network, running it at the control rate on a small CPU, and feeding it observations that match the simulator's exactly.

@@ -1,16 +1,16 @@
 ---
 name: kernel-module-lesson
-description: Write, build and (on the board or a VM) run a linux-device-drivers/ lesson in the embedded-systems-handbook — out-of-tree module in <lesson>/kernel/ with a two-personality Kbuild Makefile, user/ test programs, self-testing modules that print PASS/FAIL to dmesg, host build against Ubuntu headers (right gcc), cross build against the BeagleBone AI-64 6.18.x-k3 PREEMPT_RT tree, W=1/checkpatch, and the never-insmod-on-the-host rule. Use when adding or changing kernel code in this repo or when a module build fails.
+description: Write, build and (on the board or a VM) run a linux/device-drivers/ lesson in the embedded-systems-handbook — out-of-tree module in <lesson>/kernel/ with a two-personality Kbuild Makefile, user/ test programs, self-testing modules that print PASS/FAIL to dmesg, host build against Ubuntu headers (right gcc), cross build against the BeagleBone AI-64 6.18.x-k3 PREEMPT_RT tree, W=1/checkpatch, and the never-insmod-on-the-host rule. Use when adding or changing kernel code in this repo or when a module build fails.
 ---
 
 # Kernel module lesson
 
-Reference implementation: `linux-device-drivers/03-kernel-synchronization/`.
+Reference implementation: `linux/device-drivers/03-kernel-synchronization/`.
 
 ## Layout
 
 ```
-linux-device-drivers/NN-topic/
+linux/device-drivers/NN-topic/
 ├── README.md        11 sections (docs/CONVENTIONS.md) + "expected dmesg output"
 ├── kernel/Makefile  Kbuild: obj-m list when KERNELRELEASE is set, else calls $(KDIR) with M=$(CURDIR)
 ├── kernel/*.c       GPL, SPDX header, module params range-checked
@@ -24,9 +24,9 @@ Bug modules go behind `BUGS=1` so the default build never produces them.
 
 ```bash
 make drivers                                            # repo root: every lesson, host kernel headers
-make -C linux-device-drivers/<lesson>/kernel W=1        # extra warnings; must stay at zero
-make -C linux-device-drivers/<lesson>/kernel BUGS=1     # include *_bug modules
-$KDIR/scripts/checkpatch.pl --strict --no-tree -f linux-device-drivers/<lesson>/kernel/*.c
+make -C linux/device-drivers/<lesson>/kernel W=1        # extra warnings; must stay at zero
+make -C linux/device-drivers/<lesson>/kernel BUGS=1     # include *_bug modules
+$KDIR/scripts/checkpatch.pl --strict --no-tree -f linux/device-drivers/<lesson>/kernel/*.c
 make drivers-clean                                      # leave no *.ko/*.mod*/*.cmd in the tree
 ```
 
@@ -34,7 +34,7 @@ Board (BeagleBone AI-64), using the beaglebone-ai64 workspace's kernel tree and 
 
 ```bash
 BB=<path to beaglebone-ai64>/sources/arm64-multiplatform
-make -C linux-device-drivers/<lesson>/kernel \
+make -C linux/device-drivers/<lesson>/kernel \
      KDIR=$BB/KERNEL ARCH=arm64 \
      CROSS_COMPILE=$BB/dl/gcc-15.2.0-nolibc/aarch64-linux/bin/aarch64-linux-
 ```
@@ -78,7 +78,7 @@ Modules run their tests in `init` (kthreads + `kthread_stop`), print `PASS`/`FAI
 | `gpiod_get_value()` on a TDA4VM output pin reads 0 | `PIN_OUTPUT` disables the input buffer. Mux GPIO pads `PIN_INPUT` mode 7 like BeagleBoard's io-pins overlay |
 | overlay with `J721E_IOPAD` won't compile | run `cpp -nostdinc -undef -x assembler-with-cpp -I $BB/KERNEL/arch/arm64/boot/dts/ti -I $BB/KERNEL/include` first, then `dtc -@`. Validate with `$BB/KERNEL/scripts/dtc/fdtoverlay -i <base>.dtb -o out.dtb <x>.dtbo` |
 | gpio-sim lookup table doesn't match | set the bank `label` in configfs. Default is `gpio-sim.N:<bank>`. Drive inputs via `.../sim_gpioK/pull` |
-| need a real IRQ on a PC with no device | `CONFIG_IRQ_SIM` is not on the board. Build a module-private `irq_domain_create_linear` + `irq_chip`, and fire it with `generic_handle_irq_safe()` from an hrtimer (`linux-device-drivers/04`) |
+| need a real IRQ on a PC with no device | `CONFIG_IRQ_SIM` is not on the board. Build a module-private `irq_domain_create_linear` + `irq_chip`, and fire it with `generic_handle_irq_safe()` from an hrtimer (`linux/device-drivers/04`) |
 | fake MEM resource clashes in `/proc/iomem` | set `res.parent` to a private root resource before `platform_device_add_resources` |
 | overlay on `&main_gpio0` breaks other pins | setting `pinctrl-0` there replaces the base list. Put `pinctrl-0` on your own node |
 | optional module not built although its CONFIG is on | `obj-$(CONFIG_X) += foo.o` becomes `obj-y` out of tree. Use `ifdef CONFIG_X` / `obj-m += foo.o` / `endif` |

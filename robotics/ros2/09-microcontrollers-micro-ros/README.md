@@ -1,7 +1,7 @@
 # ROS 2 · 09 — Talking to microcontrollers (micro-ROS)
 
-**Watch first:**
-- [Part 12: Talking to Microcontrollers](https://www.youtube.com/watch?v=GIxoTWuxcXg&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 12: Talking to Microcontrollers](https://www.youtube.com/watch?v=GIxoTWuxcXg&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/12-Introduction_to_ROS_Part_12_-_Talking_to_Microcontrollers.mp4)
 
 ## Why this exists
 Motors, encoders and IMUs are often driven by a microcontroller with hard real-time loops. micro-ROS puts a ROS 2 node on the MCU, bridged to the main computer by an agent.

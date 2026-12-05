@@ -86,35 +86,35 @@ Follow the step-by-step guide and end-of-phase checklists in
 ### Part 0: the system call boundary (week 1)
 | ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [00 System calls and file I/O](../linux-internals/00-syscalls-and-file-io/README.md) | | | | | | |
+| [ ] | [00 System calls and file I/O](../linux/internals/00-syscalls-and-file-io/README.md) | | | | | | |
 
 ### Part 1: threads and synchronisation (weeks 2–5)
 | ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [01 Processes and threads](../linux-internals/01-processes-and-threads/README.md) | | | | | | |
-| [ ] | [02 Race conditions and atomics](../linux-internals/02-race-conditions-and-atomics/README.md) | | | | | | |
-| [ ] | [03 Mutexes and deadlock](../linux-internals/03-mutexes-and-deadlock/README.md) | | | | | | |
-| [ ] | [04 Condition variables](../linux-internals/04-condition-variables/README.md) | | | | | | |
-| [ ] | [05 Semaphores](../linux-internals/05-semaphores/README.md) | | | | | | |
-| [ ] | [06 Spinlocks and futex](../linux-internals/06-spinlocks-and-futex/README.md) | | | | | | |
-| [ ] | [07 Read-write locks, seqlocks and RCU](../linux-internals/07-rwlocks-seqlocks-and-rcu/README.md) | | | | | | |
-| [ ] | [08 Barriers, once and thread pools](../linux-internals/08-barriers-once-and-thread-pools/README.md) | | | | | | |
+| [ ] | [01 Processes and threads](../linux/internals/01-processes-and-threads/README.md) | | | | | | |
+| [ ] | [02 Race conditions and atomics](../linux/internals/02-race-conditions-and-atomics/README.md) | | | | | | |
+| [ ] | [03 Mutexes and deadlock](../linux/internals/03-mutexes-and-deadlock/README.md) | | | | | | |
+| [ ] | [04 Condition variables](../linux/internals/04-condition-variables/README.md) | | | | | | |
+| [ ] | [05 Semaphores](../linux/internals/05-semaphores/README.md) | | | | | | |
+| [ ] | [06 Spinlocks and futex](../linux/internals/06-spinlocks-and-futex/README.md) | | | | | | |
+| [ ] | [07 Read-write locks, seqlocks and RCU](../linux/internals/07-rwlocks-seqlocks-and-rcu/README.md) | | | | | | |
+| [ ] | [08 Barriers, once and thread pools](../linux/internals/08-barriers-once-and-thread-pools/README.md) | | | | | | |
 
 ### Part 2: inter-process communication (weeks 6–8)
 | ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [09 Pipes and FIFOs (+ IPC overview)](../linux-internals/09-ipc-pipes-and-fifos/README.md) | | | | | | |
-| [ ] | [10 Message queues](../linux-internals/10-ipc-message-queues/README.md) | | | | | | |
-| [ ] | [11 Shared memory](../linux-internals/11-ipc-shared-memory/README.md) | | | | | | |
-| [ ] | [12 Unix domain sockets](../linux-internals/12-ipc-unix-sockets/README.md) | | | | | | |
-| [ ] | [13 Signals, eventfd and epoll](../linux-internals/13-signals-eventfd-and-epoll/README.md) | | | | | | |
+| [ ] | [09 Pipes and FIFOs (+ IPC overview)](../linux/internals/09-ipc-pipes-and-fifos/README.md) | | | | | | |
+| [ ] | [10 Message queues](../linux/internals/10-ipc-message-queues/README.md) | | | | | | |
+| [ ] | [11 Shared memory](../linux/internals/11-ipc-shared-memory/README.md) | | | | | | |
+| [ ] | [12 Unix domain sockets](../linux/internals/12-ipc-unix-sockets/README.md) | | | | | | |
+| [ ] | [13 Signals, eventfd and epoll](../linux/internals/13-signals-eventfd-and-epoll/README.md) | | | | | | |
 
 ### Part 3: memory, scheduling and I/O (weeks 9–10)
 | ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [14 Virtual memory](../linux-internals/14-virtual-memory/README.md) | | | | | | |
-| [ ] | [15 Scheduling and real time](../linux-internals/15-scheduling-and-real-time/README.md) | | | | | | |
-| [ ] | [16 Zero-copy and async I/O](../linux-internals/16-zero-copy-and-async-io/README.md) | | | | | | |
+| [ ] | [14 Virtual memory](../linux/internals/14-virtual-memory/README.md) | | | | | | |
+| [ ] | [15 Scheduling and real time](../linux/internals/15-scheduling-and-real-time/README.md) | | | | | | |
+| [ ] | [16 Zero-copy and async I/O](../linux/internals/16-zero-copy-and-async-io/README.md) | | | | | | |
 
 ## Track D — Linux device drivers (after Track C parts 0–1 and lesson 14)
 
@@ -124,24 +124,24 @@ a VM, never on your desktop kernel.
 ### Phase 1: first modules (weeks 11–12)
 | ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [00 Kernel module basics](../linux-device-drivers/00-kernel-module-basics/README.md) | | | | | | |
-| [ ] | [01 Char devices and file operations](../linux-device-drivers/01-char-devices-and-file-operations/README.md) | | | | | | |
-| [ ] | [02 Kernel memory and data structures](../linux-device-drivers/02-kernel-memory-and-data-structures/README.md) | | | | | | |
+| [ ] | [00 Kernel module basics](../linux/device-drivers/00-kernel-module-basics/README.md) | | | | | | |
+| [ ] | [01 Char devices and file operations](../linux/device-drivers/01-char-devices-and-file-operations/README.md) | | | | | | |
+| [ ] | [02 Kernel memory and data structures](../linux/device-drivers/02-kernel-memory-and-data-structures/README.md) | | | | | | |
 
 ### Phase 2: concurrency and asynchronous events (weeks 13–14)
 | ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [03 Kernel synchronisation](../linux-device-drivers/03-kernel-synchronization/README.md) | | | | | | |
-| [ ] | [04 Interrupts, timers and deferred work](../linux-device-drivers/04-interrupts-timers-and-deferred-work/README.md) | | | | | | |
+| [ ] | [03 Kernel synchronisation](../linux/device-drivers/03-kernel-synchronization/README.md) | | | | | | |
+| [ ] | [04 Interrupts, timers and deferred work](../linux/device-drivers/04-interrupts-timers-and-deferred-work/README.md) | | | | | | |
 
 ### Phase 3: real drivers on real hardware (weeks 15–18)
 | ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [05 sysfs, procfs and debugfs](../linux-device-drivers/05-sysfs-procfs-debugfs/README.md) | | | | | | |
-| [ ] | [06 Device model and device tree](../linux-device-drivers/06-device-model-and-device-tree/README.md) | | | | | | |
-| [ ] | [07 GPIO, I2C and SPI drivers](../linux-device-drivers/07-gpio-i2c-spi-drivers/README.md) | | | | | | |
-| [ ] | [08 DMA and mmap](../linux-device-drivers/08-dma-and-mmap/README.md) | | | | | | |
-| [ ] | [09 Kernel debugging and tracing](../linux-device-drivers/09-kernel-debugging-and-tracing/README.md) | | | | | | |
+| [ ] | [05 sysfs, procfs and debugfs](../linux/device-drivers/05-sysfs-procfs-debugfs/README.md) | | | | | | |
+| [ ] | [06 Device model and device tree](../linux/device-drivers/06-device-model-and-device-tree/README.md) | | | | | | |
+| [ ] | [07 GPIO, I2C and SPI drivers](../linux/device-drivers/07-gpio-i2c-spi-drivers/README.md) | | | | | | |
+| [ ] | [08 DMA and mmap](../linux/device-drivers/08-dma-and-mmap/README.md) | | | | | | |
+| [ ] | [09 Kernel debugging and tracing](../linux/device-drivers/09-kernel-debugging-and-tracing/README.md) | | | | | | |
 
 ## Track E — Embedded Linux on the BeagleBone AI-64 (FastBit *Embedded Linux Step by Step*)
 
@@ -150,32 +150,32 @@ alongside DSA phase 1 (see [MASTER_ROADMAP.md](MASTER_ROADMAP.md)).
 
 | ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [00 The boot sequence: BeagleBone Black vs BeagleBone AI-64](../embedded-linux/00-boot-sequence/README.md) | | | | | | |
-| [ ] | [01 Serial console and the U-Boot shell](../embedded-linux/01-serial-console-and-u-boot/README.md) | | | | | | |
-| [ ] | [02 Build U-Boot and the kernel from source](../embedded-linux/02-build-bootloader-and-kernel/README.md) | | | | | | |
-| [ ] | [03 Device tree, pinmux and overlays](../embedded-linux/03-device-tree-and-overlays/README.md) | | | | | | |
-| [ ] | [04 A root filesystem with BusyBox, booted over TFTP and NFS](../embedded-linux/04-rootfs-busybox-and-nfs/README.md) | | | | | | |
-| [ ] | [05 eMMC: flash a new Debian image and boot from it](../embedded-linux/05-emmc-flashing-and-os-update/README.md) | | | | | | |
-| [ ] | [06 Buildroot: a whole system image from one command](../embedded-linux/06-buildroot/README.md) | | | | | | |
-| [ ] | [07 Cross development and remote debugging from an IDE](../embedded-linux/07-cross-development-and-remote-debugging/README.md) | | | | | | |
-| [ ] | [08 User space: LEDs, GPIO and a 7-segment display](../embedded-linux/08-userspace-leds-gpio-and-7-segment/README.md) | | | | | | |
-| [ ] | [09 User space: I2C (MPU-6050, EEPROM), SPI and UART](../embedded-linux/09-userspace-i2c-mpu6050-eeprom-spi-uart/README.md) | | | | | | |
-| [ ] | [10 Project: a 16x2 character LCD driven over GPIO](../embedded-linux/10-lcd-16x2-application/README.md) | | | | | | |
+| [ ] | [00 The boot sequence: BeagleBone Black vs BeagleBone AI-64](../linux/embedded-linux-step-by-step-using-beaglebone-black/00-boot-sequence/README.md) | | | | | | |
+| [ ] | [01 Serial console and the U-Boot shell](../linux/embedded-linux-step-by-step-using-beaglebone-black/01-serial-console-and-u-boot/README.md) | | | | | | |
+| [ ] | [02 Build U-Boot and the kernel from source](../linux/embedded-linux-step-by-step-using-beaglebone-black/02-build-bootloader-and-kernel/README.md) | | | | | | |
+| [ ] | [03 Device tree, pinmux and overlays](../linux/embedded-linux-step-by-step-using-beaglebone-black/03-device-tree-and-overlays/README.md) | | | | | | |
+| [ ] | [04 A root filesystem with BusyBox, booted over TFTP and NFS](../linux/embedded-linux-step-by-step-using-beaglebone-black/04-rootfs-busybox-and-nfs/README.md) | | | | | | |
+| [ ] | [05 eMMC: flash a new Debian image and boot from it](../linux/embedded-linux-step-by-step-using-beaglebone-black/05-emmc-flashing-and-os-update/README.md) | | | | | | |
+| [ ] | [06 Buildroot: a whole system image from one command](../linux/embedded-linux-step-by-step-using-beaglebone-black/06-buildroot/README.md) | | | | | | |
+| [ ] | [07 Cross development and remote debugging from an IDE](../linux/embedded-linux-step-by-step-using-beaglebone-black/07-cross-development-and-remote-debugging/README.md) | | | | | | |
+| [ ] | [08 User space: LEDs, GPIO and a 7-segment display](../linux/embedded-linux-step-by-step-using-beaglebone-black/08-userspace-leds-gpio-and-7-segment/README.md) | | | | | | |
+| [ ] | [09 User space: I2C (MPU-6050, EEPROM), SPI and UART](../linux/embedded-linux-step-by-step-using-beaglebone-black/09-userspace-i2c-mpu6050-eeprom-spi-uart/README.md) | | | | | | |
+| [ ] | [10 Project: a 16x2 character LCD driven over GPIO](../linux/embedded-linux-step-by-step-using-beaglebone-black/10-lcd-16x2-application/README.md) | | | | | | |
 
 ## Track F — LDD1 (FastBit course labs)
 
 Do each lab right after its concept lesson in Track D; see the
-[course map](../ldd1/README.md).
+[course map](../linux/linux-device-driver-programming-ldd1/README.md).
 
 | ✓ | Lab | Done on | R1 | R2 | R3 | R4 | R5 |
 |---|---|---|---|---|---|---|---|
-| [ ] | [L1 hello module, cross-built](../ldd1/README.md#l1--hello-module-cross-built-for-the-board) | | | | | | |
-| [ ] | [L2 pcd: pseudo character device](../ldd1/README.md#l2--pcd-a-pseudo-character-device) | | | | | | |
-| [ ] | [L3 pcd_n: N devices, one driver](../ldd1/README.md#l3--pcd_n-n-devices-one-driver) | | | | | | |
-| [ ] | [L4 pcd_platform](../ldd1/README.md#l4--pcd_platform-platform-devices-and-a-platform-driver) | | | | | | |
-| [ ] | [L5 pcd_dt + sysfs attributes](../ldd1/README.md#l5--pcd_dt-the-same-devices-described-by-device-tree) | | | | | | |
-| [ ] | [L6 gpio_sysfs driver](../ldd1/README.md#l6--gpio_sysfs-a-gpio-driver-with-sysfs-control) | | | | | | |
-| [ ] | [L7 LCD 16x2 on your GPIO driver](../ldd1/README.md#l7--lcd-16x2-on-your-gpio-driver) | | | | | | |
+| [ ] | [L1 hello module, cross-built](../linux/linux-device-driver-programming-ldd1/README.md#l1--hello-module-cross-built-for-the-board) | | | | | | |
+| [ ] | [L2 pcd: pseudo character device](../linux/linux-device-driver-programming-ldd1/README.md#l2--pcd-a-pseudo-character-device) | | | | | | |
+| [ ] | [L3 pcd_n: N devices, one driver](../linux/linux-device-driver-programming-ldd1/README.md#l3--pcd_n-n-devices-one-driver) | | | | | | |
+| [ ] | [L4 pcd_platform](../linux/linux-device-driver-programming-ldd1/README.md#l4--pcd_platform-platform-devices-and-a-platform-driver) | | | | | | |
+| [ ] | [L5 pcd_dt + sysfs attributes](../linux/linux-device-driver-programming-ldd1/README.md#l5--pcd_dt-the-same-devices-described-by-device-tree) | | | | | | |
+| [ ] | [L6 gpio_sysfs driver](../linux/linux-device-driver-programming-ldd1/README.md#l6--gpio_sysfs-a-gpio-driver-with-sysfs-control) | | | | | | |
+| [ ] | [L7 LCD 16x2 on your GPIO driver](../linux/linux-device-driver-programming-ldd1/README.md#l7--lcd-16x2-on-your-gpio-driver) | | | | | | |
 
 ## Track G — ROS 2 (DigiKey *Introduction to ROS*, then beyond)
 

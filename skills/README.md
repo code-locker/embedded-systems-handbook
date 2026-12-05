@@ -11,7 +11,7 @@ procedure that was worked out once and should not have to be worked out again.
 - [concurrency-testing/](concurrency-testing/): ThreadSanitizer (`SAN=tsan`,
   `setarch -R`), helgrind/DRD, writing `*_bug` race/deadlock programs, and
   making threaded or forking programs deterministic and hang-free.
-- [kernel-module-lesson/](kernel-module-lesson/): `linux-device-drivers/`
+- [kernel-module-lesson/](kernel-module-lesson/): `linux/device-drivers/`
   layout, Kbuild Makefile, build for the host and the BeagleBone kernel,
   self-testing modules, and why we never insmod on the host.
 - [git-workflow/](git-workflow/): code-locker identity, `develop` →

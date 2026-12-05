@@ -10,7 +10,7 @@
  * Build   : make run P=dsa/02-memory-management/c/05_proc_maps_and_paging.c
  * Read    : ../README.md  (section "3.5 The memory map in depth")
  *           Page tables, TLBs, page faults in detail:
- *           linux-internals/03-virtual-memory/README.md (repo root)
+ *           linux/internals/03-virtual-memory/README.md (repo root)
  */
 #define _GNU_SOURCE
 #include <assert.h>

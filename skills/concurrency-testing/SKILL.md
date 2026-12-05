@@ -1,6 +1,6 @@
 ---
 name: concurrency-testing
-description: Test multi-threaded and multi-process C/C++ programs in this handbook for data races, deadlocks and hangs — ThreadSanitizer via `make SAN=tsan` / `make test-tsan` (and why it needs `setarch -R`), helgrind/DRD with SAN=0, writing deterministic `*_bug` race/deadlock/lost-wakeup demos, and fork/IPC rules that keep tests hang-free. Use when writing or debugging anything in linux-internals/, when TSan aborts with "unexpected memory mapping", or when a threaded test is flaky or hangs.
+description: Test multi-threaded and multi-process C/C++ programs in this handbook for data races, deadlocks and hangs — ThreadSanitizer via `make SAN=tsan` / `make test-tsan` (and why it needs `setarch -R`), helgrind/DRD with SAN=0, writing deterministic `*_bug` race/deadlock/lost-wakeup demos, and fork/IPC rules that keep tests hang-free. Use when writing or debugging anything in linux/internals/, when TSan aborts with "unexpected memory mapping", or when a threaded test is flaky or hangs.
 ---
 
 # Concurrency testing
@@ -8,11 +8,11 @@ description: Test multi-threaded and multi-process C/C++ programs in this handbo
 ## Commands (tested on Ubuntu 22.04, gcc 11, kernel 6.8)
 
 ```bash
-make run P=linux-internals/<lesson>/c/<prog>.c SAN=tsan BUILD=build/tsan   # one program
-make test-tsan                                                              # all of linux-internals/ under TSan
-make SAN=0 build/linux-internals/<lesson>/c/<prog>                          # no sanitizer, for valgrind
-valgrind --tool=helgrind build/linux-internals/<lesson>/c/<prog>            # second opinion on lock misuse
-valgrind --tool=drd      build/linux-internals/<lesson>/c/<prog>
+make run P=linux/internals/<lesson>/c/<prog>.c SAN=tsan BUILD=build/tsan   # one program
+make test-tsan                                                              # all of linux/internals/ under TSan
+make SAN=0 build/linux/internals/<lesson>/c/<prog>                          # no sanitizer, for valgrind
+valgrind --tool=helgrind build/linux/internals/<lesson>/c/<prog>            # second opinion on lock misuse
+valgrind --tool=drd      build/linux/internals/<lesson>/c/<prog>
 ```
 
 - `SAN=tsan` replaces ASan/UBSan (they cannot be combined). Use a separate

@@ -50,4 +50,4 @@ simulation → real robot → make it yours → new actions.
 | 4 RL | [RL 00–04](../reinforcement-learning/README.md) |
 | 5 Training | [RL 07 GPU training](../reinforcement-learning/07-gpu-training/README.md) |
 | 6 Codebase tour | Linux internals 09–13 (IPC, epoll), GStreamer 00–06 (mediad) |
-| 8 Real robot | [embedded-linux](../../embedded-linux/README.md) labs; [RL 08 deploy](../reinforcement-learning/08-deploy-to-product/README.md) |
+| 8 Real robot | [embedded-linux](../../linux/embedded-linux-step-by-step-using-beaglebone-black/README.md) labs; [RL 08 deploy](../reinforcement-learning/08-deploy-to-product/README.md) |

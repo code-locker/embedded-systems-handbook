@@ -2,9 +2,9 @@
 
 Personal learning repo (GitHub owner **code-locker**, public): embedded
 systems from basic to advanced in C and C++. Tracks: `dsa/`, `gstreamer/`,
-`linux-internals/` (concurrency + IPC), `linux-device-drivers/` (kernel
-modules), and lab-guide tracks `embedded-linux/`, `ldd1/`, `robotics/{ros2,
-reinforcement-learning,microduck}/`. Separate from `beaglebone-ai64`, the
+`linux/internals/` (concurrency + IPC), `linux/device-drivers/` (kernel
+modules), and lab-guide tracks: the two FastBit courses under `linux/` (folder
+named after each course) and `robotics/{ros2,reinforcement-learning,microduck}/`. Separate from `beaglebone-ai64`, the
 board workspace, where board-side lab code lives. Order across all tracks:
 `docs/MASTER_ROADMAP.md`.
 
@@ -20,9 +20,9 @@ board workspace, where board-side lab code lives. Order across all tracks:
 - Each `.c`/`.cpp` is one program built by the top-level `Makefile` into `build/`.
   Verify a new or changed program with `make run P=<path>`: zero warnings,
   exit 0, clean under ASan + UBSan. Run `make test` / `make test-gst` before committing.
-- `linux-internals/` programs must also be clean under ThreadSanitizer:
+- `linux/internals/` programs must also be clean under ThreadSanitizer:
   `make run P=<path> SAN=tsan` and `make test-tsan` (skill: `concurrency-testing`).
-- `linux-device-drivers/<lesson>/kernel/` modules: build with `make drivers`
+- `linux/device-drivers/<lesson>/kernel/` modules: build with `make drivers`
   (zero warnings, also `W=1`). **Never insmod on the host PC.** Load them on the
   board or in a VM (skill: `kernel-module-lesson`).
 - `*_bug.c` / `*_bug.cpp` are intentionally broken (debugging lessons); `make test` skips them.

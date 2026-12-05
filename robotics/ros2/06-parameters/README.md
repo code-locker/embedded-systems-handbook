@@ -1,7 +1,7 @@
 # ROS 2 · 06 — Parameters: configuring nodes
 
-**Watch first:**
-- [Part 8: Using Parameters to Configure ROS 2 Nodes](https://www.youtube.com/watch?v=-ThrYdw59G4&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 8: Using Parameters to Configure ROS 2 Nodes](https://www.youtube.com/watch?v=-ThrYdw59G4&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/08-Introduction_to_ROS_Part_8_-_Using_Parameters_to_Configure_ROS_2_Nodes_DigiKey.mp4)
 
 ## Why this exists
 Rates, gains, topic names and device paths change between robots. Parameters let the same binary run everywhere, configured from YAML or at runtime.

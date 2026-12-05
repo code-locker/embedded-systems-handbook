@@ -1,7 +1,7 @@
 # RL · 02 — Train a balance bot with PPO
 
-**Watch first:**
-- [Part 2: Train a Balance Bot with PPO](https://www.youtube.com/watch?v=zsdceSTRBl4&list=PLYExBrZNJeQg)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/reinforcement-learning` once):
+- [Part 2: Train a Balance Bot with PPO](https://www.youtube.com/watch?v=zsdceSTRBl4&list=PLYExBrZNJeQg) · [▶ local copy](../videos/02-Reinforcement_Learning_for_Robotics_Part_2_-_Train_a_Balance_Bot_with_PPO_DigiKey.mp4)
 
 ## Why this exists
 This is the core loop: wrap the simulator in an environment, define observation, action and reward, and let PPO find a controller.

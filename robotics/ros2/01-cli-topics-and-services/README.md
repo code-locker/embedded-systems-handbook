@@ -1,7 +1,7 @@
 # ROS 2 · 01 — The ros2 command line: nodes, topics, services
 
-**Watch first:**
-- [Part 2: Getting Started with ROS 2 Services and Topics](https://www.youtube.com/watch?v=HTIcxrauU8U&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 2: Getting Started with ROS 2 Services and Topics](https://www.youtube.com/watch?v=HTIcxrauU8U&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/02-Introduction_to_ROS_Part_2_-_Getting_Started_with_ROS_2_Services_and_Topics_Final.mp4)
 
 ## Why this exists
 Before writing a node you must be able to *see* a running system: which nodes exist, what they publish, at what rate, and which services they offer. The CLI is your debugger, oscilloscope and multimeter for ROS.

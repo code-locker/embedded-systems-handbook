@@ -6,7 +6,7 @@
 # ours to redistribute, and GitHub rejects files over 100 MB anyway).
 #
 #   <track>/videos.list   playlist or video URLs, one per line (tracked)
-#   <track>/videos/       NN - <title>.mp4 (ignored)
+#   <track>/videos/       NN-<title>.mp4 (ignored; ASCII names so docs can link them)
 #
 # Usage:
 #   scripts/fetch-videos.sh robotics/ros2
@@ -43,7 +43,8 @@ for track in "${TRACKS[@]}"; do
             --download-archive "$track/videos/.archive" \
             --embed-metadata --write-subs --write-auto-subs --sub-langs en --convert-subs srt \
             --no-overwrites --ignore-errors \
-            -o "$track/videos/%(playlist_index)02d - %(title)s.%(ext)s" \
+            --restrict-filenames \
+            -o "$track/videos/%(playlist_index)02d-%(title)s.%(ext)s" \
             "$url"
     done
 done

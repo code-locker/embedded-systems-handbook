@@ -1,7 +1,7 @@
 # RL · 04 — Domain randomisation
 
-**Watch first:**
-- [Part 4: Domain Randomization](https://www.youtube.com/watch?v=k5y5IcACBkk&list=PLYExBrZNJeQg)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/reinforcement-learning` once):
+- [Part 4: Domain Randomization](https://www.youtube.com/watch?v=k5y5IcACBkk&list=PLYExBrZNJeQg) · [▶ local copy](../videos/04-Reinforcement_Learning_for_Robotics_Part_4_-_Domain_Randomization_DigiKey.mp4)
 
 ## Why this exists
 The simulator is never exactly the robot. Randomising mass, friction, motor strength, sensor noise and latency during training makes the policy robust to the gap.

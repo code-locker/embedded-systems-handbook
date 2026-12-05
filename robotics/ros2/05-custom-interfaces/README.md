@@ -1,7 +1,7 @@
 # ROS 2 · 05 — Custom messages and services
 
-**Watch first:**
-- [Part 7: Custom Interfaces](https://www.youtube.com/watch?v=INpG8IVW5ZA&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7)
+**Watch first** (local copies need `scripts/fetch-videos.sh robotics/ros2` once):
+- [Part 7: Custom Interfaces](https://www.youtube.com/watch?v=INpG8IVW5ZA&list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7) · [▶ local copy](../videos/07-Introduction_to_ROS_Part_7_-_Custom_Interfaces_DigiKey.mp4)
 
 ## Why this exists
 Real robots need their own data types: a sensor packet, a motor command with limits, a calibration request.
@@ -17,7 +17,7 @@ Real robots need their own data types: a sensor packet, a motor command with lim
 Create `my_interfaces` with `msg/Accel.msg` (x, y, z floats + header) and `srv/TriggerPoints.srv`, wire `rosidl_generate_interfaces()` in CMake, and use them from one Python and one C++ node (reference: `upstream/introduction-to-ros/workspace/src/my_interfaces`, `my_cpp_pkg/src/acc_subscriber.cpp`, `trigger_points_client.cpp`).
 
 ## On the BeagleBone AI-64
-Read an I2C accelerometer on the board (from the [embedded-linux user-space I2C lab](../../../embedded-linux/09-userspace-i2c-mpu6050-eeprom-spi-uart/README.md)) and publish it as your `Accel` message at 100 Hz.
+Read an I2C accelerometer on the board (from the [embedded-linux user-space I2C lab](../../../linux/embedded-linux-step-by-step-using-beaglebone-black/09-userspace-i2c-mpu6050-eeprom-spi-uart/README.md)) and publish it as your `Accel` message at 100 Hz.
 
 Keep board-side code as an application in the
 [beaglebone-ai64](https://github.com/code-locker/beaglebone-ai64) repo
