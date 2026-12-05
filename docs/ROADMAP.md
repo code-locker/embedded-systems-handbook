@@ -1,5 +1,8 @@
 # Roadmap and progress tracker
 
+**The order to follow across all tracks is in [MASTER_ROADMAP.md](MASTER_ROADMAP.md).**
+This page is the checklist.
+
 Tick a box when you finish a lesson (README read, programs run and modified,
 core rewritten from memory). Fill in the review dates using the schedule in
 [LEARNING_METHOD.md](LEARNING_METHOD.md): R1 = +1 day, R2 = +3 days,
@@ -139,6 +142,90 @@ a VM, never on your desktop kernel.
 | [ ] | [07 GPIO, I2C and SPI drivers](../linux-device-drivers/07-gpio-i2c-spi-drivers/README.md) | | | | | | |
 | [ ] | [08 DMA and mmap](../linux-device-drivers/08-dma-and-mmap/README.md) | | | | | | |
 | [ ] | [09 Kernel debugging and tracing](../linux-device-drivers/09-kernel-debugging-and-tracing/README.md) | | | | | | |
+
+## Track E — Embedded Linux on the BeagleBone AI-64 (FastBit *Embedded Linux Step by Step*)
+
+Labs run on the board; lab code goes in the beaglebone-ai64 repo. Start
+alongside DSA phase 1 (see [MASTER_ROADMAP.md](MASTER_ROADMAP.md)).
+
+| ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|---|---|
+| [ ] | [00 The boot sequence: BeagleBone Black vs BeagleBone AI-64](../embedded-linux/00-boot-sequence/README.md) | | | | | | |
+| [ ] | [01 Serial console and the U-Boot shell](../embedded-linux/01-serial-console-and-u-boot/README.md) | | | | | | |
+| [ ] | [02 Build U-Boot and the kernel from source](../embedded-linux/02-build-bootloader-and-kernel/README.md) | | | | | | |
+| [ ] | [03 Device tree, pinmux and overlays](../embedded-linux/03-device-tree-and-overlays/README.md) | | | | | | |
+| [ ] | [04 A root filesystem with BusyBox, booted over TFTP and NFS](../embedded-linux/04-rootfs-busybox-and-nfs/README.md) | | | | | | |
+| [ ] | [05 User space: LEDs and GPIO](../embedded-linux/05-userspace-leds-and-gpio/README.md) | | | | | | |
+| [ ] | [06 User space: I2C, SPI and UART](../embedded-linux/06-userspace-i2c-spi-uart/README.md) | | | | | | |
+| [ ] | [07 Project: a 16x2 character LCD driven over GPIO](../embedded-linux/07-lcd-16x2-application/README.md) | | | | | | |
+
+## Track F — LDD1 (FastBit course labs)
+
+Do each lab right after its concept lesson in Track D; see the
+[course map](../ldd1/README.md).
+
+| ✓ | Lab | Done on | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|---|---|
+| [ ] | [L1 hello module, cross-built](../ldd1/README.md#l1--hello-module-cross-built-for-the-board) | | | | | | |
+| [ ] | [L2 pcd: pseudo character device](../ldd1/README.md#l2--pcd-a-pseudo-character-device) | | | | | | |
+| [ ] | [L3 pcd_n: N devices, one driver](../ldd1/README.md#l3--pcd_n-n-devices-one-driver) | | | | | | |
+| [ ] | [L4 pcd_platform](../ldd1/README.md#l4--pcd_platform-platform-devices-and-a-platform-driver) | | | | | | |
+| [ ] | [L5 pcd_dt + sysfs attributes](../ldd1/README.md#l5--pcd_dt-the-same-devices-described-by-device-tree) | | | | | | |
+| [ ] | [L6 gpio_sysfs driver](../ldd1/README.md#l6--gpio_sysfs-a-gpio-driver-with-sysfs-control) | | | | | | |
+| [ ] | [L7 LCD 16x2 on your GPIO driver](../ldd1/README.md#l7--lcd-16x2-on-your-gpio-driver) | | | | | | |
+
+## Track G — ROS 2 (DigiKey *Introduction to ROS*, then beyond)
+
+| ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|---|---|
+| [ ] | [00 What ROS 2 is, and the development container](../robotics/ros2/00-what-is-ros2/README.md) | | | | | | |
+| [ ] | [01 The ros2 command line: nodes, topics, services](../robotics/ros2/01-cli-topics-and-services/README.md) | | | | | | |
+| [ ] | [02 Publishers and subscribers in Python (rclpy)](../robotics/ros2/02-pub-sub-python/README.md) | | | | | | |
+| [ ] | [03 Publishers and subscribers in C++ (rclcpp)](../robotics/ros2/03-pub-sub-cpp/README.md) | | | | | | |
+| [ ] | [04 Services: request and response (Python and C++)](../robotics/ros2/04-services/README.md) | | | | | | |
+| [ ] | [05 Custom messages and services](../robotics/ros2/05-custom-interfaces/README.md) | | | | | | |
+| [ ] | [06 Parameters: configuring nodes](../robotics/ros2/06-parameters/README.md) | | | | | | |
+| [ ] | [07 Launch files: starting a whole system](../robotics/ros2/07-launch-files/README.md) | | | | | | |
+| [ ] | [08 TF2: coordinate frames, broadcasters and listeners](../robotics/ros2/08-tf2/README.md) | | | | | | |
+| [ ] | [09 Talking to microcontrollers (micro-ROS)](../robotics/ros2/09-microcontrollers-micro-ros/README.md) | | | | | | |
+| [ ] | [10 QoS, executors and real-time on the board](../robotics/ros2/10-qos-executors-and-real-time/README.md) | | | | | | |
+| [ ] | [11 A camera node: GStreamer to ROS 2](../robotics/ros2/11-ros2-camera-pipeline/README.md) | | | | | | |
+| [ ] | [12 URDF, simulation and ros2_control](../robotics/ros2/12-urdf-simulation-and-ros2-control/README.md) | | | | | | |
+| [ ] | [13 Navigation (Nav2) and the ROS 2 capstone](../robotics/ros2/13-navigation-and-capstone/README.md) | | | | | | |
+
+## Track H — Reinforcement learning (DigiKey *RL for Robotics*, GPU training, deployment)
+
+| ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|---|---|
+| [ ] | [00 RL foundations: MDPs, policies, PPO from scratch](../robotics/reinforcement-learning/00-rl-foundations/README.md) | | | | | | |
+| [ ] | [01 Import a robot CAD model into MuJoCo](../robotics/reinforcement-learning/01-mujoco-robot-model/README.md) | | | | | | |
+| [ ] | [02 Train a balance bot with PPO](../robotics/reinforcement-learning/02-ppo-balance-bot/README.md) | | | | | | |
+| [ ] | [03 Deploy the policy to the real robot (sim-to-real)](../robotics/reinforcement-learning/03-sim-to-real/README.md) | | | | | | |
+| [ ] | [04 Domain randomisation](../robotics/reinforcement-learning/04-domain-randomization/README.md) | | | | | | |
+| [ ] | [05 Adding commands to the agent](../robotics/reinforcement-learning/05-command-conditioning/README.md) | | | | | | |
+| [ ] | [06 AI-powered RC balance bot (capstone)](../robotics/reinforcement-learning/06-rc-balance-bot-capstone/README.md) | | | | | | |
+| [ ] | [07 GPU training at scale](../robotics/reinforcement-learning/07-gpu-training/README.md) | | | | | | |
+| [ ] | [08 From a trained policy to a product](../robotics/reinforcement-learning/08-deploy-to-product/README.md) | | | | | | |
+
+## Track I — Microduck
+
+Stages live in [robotics/microduck/learning](../robotics/microduck/learning/README.md);
+its checklist there is the detailed one.
+
+| ✓ | Lesson | Done on | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|---|---|
+| [ ] | [00 Set up your machine](../robotics/microduck/learning/00-setup.md) | | | | | | |
+| [ ] | [01 Foundations](../robotics/microduck/learning/01-foundations.md) | | | | | | |
+| [ ] | [02 Meet the robot](../robotics/microduck/learning/02-the-robot.md) | | | | | | |
+| [ ] | [03 Control basics](../robotics/microduck/learning/03-control.md) | | | | | | |
+| [ ] | [04a How RL works, a beginner's explanation](../robotics/microduck/learning/04a-rl-explained.md) | | | | | | |
+| [ ] | [04 Reinforcement learning](../robotics/microduck/learning/04-reinforcement-learning.md) | | | | | | |
+| [ ] | [05 Train a duck policy](../robotics/microduck/learning/05-training.md) | | | | | | |
+| [ ] | [06 Tour of the brain](../robotics/microduck/learning/06-codebase-tour.md) | | | | | | |
+| [ ] | [07 The simulated duck](../robotics/microduck/learning/07-simulation.md) | | | | | | |
+| [ ] | [08 A real robot](../robotics/microduck/learning/08-real-robot.md) | | | | | | |
+| [ ] | [09 Make it yours: projects, beginner to advanced](../robotics/microduck/learning/09-make-it-yours.md) | | | | | | |
+| [ ] | [10 Adding new actions to the duck](../robotics/microduck/learning/10-adding-new-actions.md) | | | | | | |
 
 ## Milestone projects
 

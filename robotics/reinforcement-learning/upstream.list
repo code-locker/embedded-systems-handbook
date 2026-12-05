@@ -1,0 +1,2 @@
+# <name> <git-url>  — cloned into ./upstream/<name> by scripts/sync-upstream.sh
+reinforcement-learning-for-robotics  https://github.com/ShawnHymel/reinforcement-learning-for-robotics.git

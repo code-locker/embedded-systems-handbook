@@ -1,0 +1,3 @@
+# <name> <git-url>  — cloned into ./upstream/<name> by scripts/sync-upstream.sh
+microduck     https://github.com/pollen-robotics/microduck.git
+microduck_rl  https://github.com/pollen-robotics/microduck_rl.git

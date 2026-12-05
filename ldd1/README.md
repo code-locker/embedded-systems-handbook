@@ -1,0 +1,115 @@
+# LDD1 — FastBit "Linux Device Driver Programming" on the BeagleBone AI-64
+
+The FastBit **Linux Device Driver Programming using BeagleBone Black (LDD1)**
+Udemy course, mapped onto this handbook and redone on the **BeagleBone AI-64**.
+Host and board setup lectures are skipped (the beaglebone-ai64 repo covers
+them). Every other section has two parts here:
+
+- **Concepts:** the matching lesson in [linux-device-drivers](../linux-device-drivers/README.md).
+  The handbook's lessons go deeper than the course, so this folder links to them instead of copying them.
+- **Labs:** the course's driver projects, which **you write from scratch** as
+  applications in the [beaglebone-ai64](https://github.com/code-locker/beaglebone-ai64)
+  repo (`./scripts/new-app.sh <lab>`), built against the board's kernel and
+  tested on the board.
+
+> The mapping was written from the course's published outline. Check it
+> against your course's section list and add any section that is missing.
+
+## Course map
+
+| # | Course section (BeagleBone Black) | Concepts (handbook lesson) | Lab |
+|---|---|---|---|
+| 1 | Linux kernel modules: static vs dynamic, `module_init/exit`, `printk` and log levels, `MODULE_*` macros, in-tree vs out-of-tree builds, Kbuild, cross-compiling, `modinfo`/`insmod`/`rmmod`, module parameters | [00 Kernel module basics](../linux-device-drivers/00-kernel-module-basics/README.md) | [L1](#l1--hello-module-cross-built-for-the-board) |
+| 2 | Character drivers: device numbers, `alloc_chrdev_region`, `cdev_init/cdev_add`, `class_create`/`device_create` and udev, `file_operations`, `open/release/read/write/llseek`, `copy_to_user`/`copy_from_user`, error codes | [01 Char devices and file operations](../linux-device-drivers/01-char-devices-and-file-operations/README.md) | [L2](#l2--pcd-a-pseudo-character-device) |
+| 3 | Pseudo char driver with **multiple devices**: per-device private data, `container_of`, `filp->private_data`, permission checks | [01](../linux-device-drivers/01-char-devices-and-file-operations/README.md), [02 Kernel memory](../linux-device-drivers/02-kernel-memory-and-data-structures/README.md) | [L3](#l3--pcd_n-n-devices-one-driver) |
+| 4 | Platform bus: `platform_device` / `platform_driver`, matching by name and `id_table`, `probe`/`remove`, platform data, `devm_*` managed resources | [06 Device model and device tree](../linux-device-drivers/06-device-model-and-device-tree/README.md) | [L4](#l4--pcd_platform-platform-devices-and-a-platform-driver) |
+| 5 | Device tree: nodes, properties, `compatible`, `of_match_table`, reading properties (`of_property_read_*` / `device_property_read_*`), overlays | [06](../linux-device-drivers/06-device-model-and-device-tree/README.md), [embedded-linux 03](../embedded-linux/03-device-tree-and-overlays/README.md) | [L5](#l5--pcd_dt-the-same-devices-described-by-device-tree) |
+| 6 | Device attributes and sysfs: kobjects, `DEVICE_ATTR`, `show`/`store`, attribute groups | [05 sysfs, procfs and debugfs](../linux-device-drivers/05-sysfs-procfs-debugfs/README.md) | L5 (attributes) |
+| 7 | Pin control and the GPIO subsystem: pinctrl, the gpiod consumer API, GPIO from DT | [07 GPIO, I2C and SPI drivers](../linux-device-drivers/07-gpio-i2c-spi-drivers/README.md) | [L6](#l6--gpio_sysfs-a-gpio-driver-with-sysfs-control) |
+| 8 | LCD application on top of the GPIO driver | [embedded-linux 07](../embedded-linux/07-lcd-16x2-application/README.md) | [L7](#l7--lcd-16x2-on-your-gpio-driver) |
+
+**Beyond LDD1** (the handbook covers these too; do them after the labs):
+[03 kernel synchronisation](../linux-device-drivers/03-kernel-synchronization/README.md),
+[04 interrupts, timers, deferred work](../linux-device-drivers/04-interrupts-timers-and-deferred-work/README.md),
+[08 DMA and mmap](../linux-device-drivers/08-dma-and-mmap/README.md),
+[09 kernel debugging and tracing](../linux-device-drivers/09-kernel-debugging-and-tracing/README.md).
+
+## BeagleBone Black → AI-64 differences that matter for the labs
+
+| | BeagleBone Black | BeagleBone AI-64 |
+|---|---|---|
+| CPU / arch | Cortex-A8, `ARCH=arm`, `zImage` | Cortex-A72, `ARCH=arm64`, `Image` |
+| Toolchain | `arm-linux-gnueabihf-` | the GCC 15 the beaglebone-ai64 kernel build downloads (see [linux-device-drivers README](../linux-device-drivers/README.md)) |
+| Kernel | 4.x/5.x (course era) | 6.18.x-k3, PREEMPT_RT |
+| Boot config / overlays | `uEnv.txt`, `cape_universal` | `extlinux.conf`, `fdtoverlays` |
+| GPIO from user space | `/sys/class/gpio` | libgpiod (`/sys/class/gpio` is deprecated) |
+| `class_create` | `class_create(THIS_MODULE, name)` | `class_create(name)` (one argument since 6.4) |
+
+## Labs
+
+Create each lab in the beaglebone-ai64 repo, build it against the board's
+kernel, and test it on the board:
+
+```bash
+cd ~/…/beaglebone-ai64
+./scripts/new-app.sh pcd                         # user/ + kernel/ + test/on-board.sh
+./scripts/build-app.sh pcd
+BOARD=debian@<board-ip> ./scripts/deploy-app.sh pcd --run
+```
+
+Every lab is done when its `test/on-board.sh` passes, `dmesg` shows no
+warnings, `rmmod` succeeds, and the module is clean under `W=1` and
+`checkpatch.pl --strict`.
+
+### L1 — hello module, cross-built for the board
+A module with an `int` and a `charp` parameter, printing at three log levels.
+**Accept:** `modinfo` shows the parameters and `vermagic` matches `uname -r` on
+the board; `dmesg -l info,warn` filters correctly; `insmod` with a bad
+parameter fails cleanly.
+
+### L2 — pcd: a pseudo character device
+A 512-byte memory buffer as `/dev/pcd`, with `open`, `release`, `read`,
+`write` and `llseek` (SEEK_SET/CUR/END), dynamic major, udev node via
+`class`/`device`. **Accept:** `echo hello > /dev/pcd; cat /dev/pcd` prints
+`hello`; writing past the end returns `-ENOMEM`; `dd` with odd block sizes
+round-trips a file; a failed `init` unwinds every step (use `goto` cleanup).
+
+### L3 — pcd_n: N devices, one driver
+Four devices with different sizes and permissions (RDONLY, WRONLY, RDWR),
+private data per device found with `container_of`. **Accept:** writing to the
+read-only device fails with `-EPERM`; each device keeps its own data; one
+`cdev_add` per device or one for the range — explain your choice.
+
+### L4 — pcd_platform: platform devices and a platform driver
+A "setup" module registers platform devices with platform data (size,
+permission, serial number); a driver matches them by `id_table`, allocates
+everything with `devm_*`, and creates one char device per probe. **Accept:**
+load the two modules in either order and they still bind; `rmmod` of the
+setup module calls `remove` for each device; no leaks after 100 load/unload
+cycles (`kmemleak` if enabled).
+
+### L5 — pcd_dt: the same devices, described by device tree
+Replace the setup module with a DT overlay (`.dtso`): one node per device
+with `compatible`, `org,size`, `org,perm`, `org,serial`. The driver supports
+both DT and platform-data matching and exposes `max_size` and `serial_number`
+as sysfs attributes (writable `max_size`). **Accept:** the overlay loads from
+`extlinux.conf`; `/sys/bus/platform/devices/*/max_size` reads and writes;
+removing a node from the overlay removes that device.
+
+### L6 — gpio_sysfs: a GPIO driver with sysfs control
+A platform driver bound by an overlay that lists several header GPIOs
+(`gpios` + `label` per child node). For each, create a device under a class
+with `direction`, `value` and `label` attributes, using the **gpiod**
+consumer API. **Accept:** `echo out > direction; echo 1 > value` lights an
+LED; reading `value` follows a button; invalid input returns `-EINVAL`.
+
+### L7 — LCD 16x2 on your GPIO driver
+Port the [embedded-linux 07](../embedded-linux/07-lcd-16x2-application/README.md)
+LCD program to drive the pins through your L6 sysfs attributes, then (stretch)
+move the LCD protocol into the kernel as a char driver: `write()` prints text,
+an `ioctl` clears and positions the cursor. **Accept:** both versions show IP
+and temperature; compare update time with the user-space libgpiod version.
+
+## Progress
+
+Track it in [docs/ROADMAP.md](../docs/ROADMAP.md#track-f--ldd1-fastbit-course-labs).

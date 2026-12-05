@@ -87,3 +87,19 @@ Sections in this order:
     able to rebuild from memory. Review these cards using the schedule in
     [LEARNING_METHOD.md](LEARNING_METHOD.md).
 11. **Self-test questions**: questions you answer out loud without looking.
+
+## Lab-guide tracks (embedded-linux, ldd1, robotics)
+
+Their code runs on the board, in a ROS 2 container or on a GPU, so `make test`
+cannot run it. Their lessons are **lab guides**: README only, with *what and
+why*, hands-on steps, board labs, exercises and a recall card. Board code is
+written by the learner as an application in the
+[beaglebone-ai64](https://github.com/code-locker/beaglebone-ai64) repo.
+
+## Upstream code is never copied in
+
+A track that studies someone else's repo lists it in `<track>/upstream.list`.
+`scripts/sync-upstream.sh <track>` clones it into `<track>/upstream/`, which is
+git-ignored, and fast-forwards it to the latest upstream commit on every run.
+Nothing in `upstream/` is edited or committed; your work lives next to it
+(`ws/`, `work/`, `learning/`). Videos are linked, never downloaded into the repo.
