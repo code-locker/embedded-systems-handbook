@@ -12,24 +12,23 @@ them). Every other section has two parts here:
   repo (`./scripts/new-app.sh <lab>`), built against the board's kernel and
   tested on the board.
 
-> The mapping was written from the course's published outline. Check it
-> against your course's section list and add any section that is missing.
+> Checked against the course's *What you'll learn* list: every item has a row below.
 
 ## Course map
 
 | # | Course section (BeagleBone Black) | Concepts (handbook lesson) | Lab |
 |---|---|---|---|
-| 1 | Linux kernel modules: static vs dynamic, `module_init/exit`, `printk` and log levels, `MODULE_*` macros, in-tree vs out-of-tree builds, Kbuild, cross-compiling, `modinfo`/`insmod`/`rmmod`, module parameters | [00 Kernel module basics](../linux-device-drivers/00-kernel-module-basics/README.md) | [L1](#l1--hello-module-cross-built-for-the-board) |
+| 1 | Fundamentals of kernel modules and their syntax; **Makefile and LKM build procedure**: `module_init/exit`, `printk` and log levels, `MODULE_*` macros, in-tree vs out-of-tree builds, Kbuild, cross-compiling, `modinfo`/`insmod`/`rmmod`, module parameters | [00 Kernel module basics](../linux-device-drivers/00-kernel-module-basics/README.md) | [L1](#l1--hello-module-cross-built-for-the-board) |
 | 2 | Character drivers: device numbers, `alloc_chrdev_region`, `cdev_init/cdev_add`, `class_create`/`device_create` and udev, `file_operations`, `open/release/read/write/llseek`, `copy_to_user`/`copy_from_user`, error codes | [01 Char devices and file operations](../linux-device-drivers/01-char-devices-and-file-operations/README.md) | [L2](#l2--pcd-a-pseudo-character-device) |
 | 3 | Pseudo char driver with **multiple devices**: per-device private data, `container_of`, `filp->private_data`, permission checks | [01](../linux-device-drivers/01-char-devices-and-file-operations/README.md), [02 Kernel memory](../linux-device-drivers/02-kernel-memory-and-data-structures/README.md) | [L3](#l3--pcd_n-n-devices-one-driver) |
 | 4 | Platform bus: `platform_device` / `platform_driver`, matching by name and `id_table`, `probe`/`remove`, platform data, `devm_*` managed resources | [06 Device model and device tree](../linux-device-drivers/06-device-model-and-device-tree/README.md) | [L4](#l4--pcd_platform-platform-devices-and-a-platform-driver) |
-| 5 | Device tree: nodes, properties, `compatible`, `of_match_table`, reading properties (`of_property_read_*` / `device_property_read_*`), overlays | [06](../linux-device-drivers/06-device-model-and-device-tree/README.md), [embedded-linux 03](../embedded-linux/03-device-tree-and-overlays/README.md) | [L5](#l5--pcd_dt-the-same-devices-described-by-device-tree) |
-| 6 | Device attributes and sysfs: kobjects, `DEVICE_ATTR`, `show`/`store`, attribute groups | [05 sysfs, procfs and debugfs](../linux-device-drivers/05-sysfs-procfs-debugfs/README.md) | L5 (attributes) |
-| 7 | Pin control and the GPIO subsystem: pinctrl, the gpiod consumer API, GPIO from DT | [07 GPIO, I2C and SPI drivers](../linux-device-drivers/07-gpio-i2c-spi-drivers/README.md) | [L6](#l6--gpio_sysfs-a-gpio-driver-with-sysfs-control) |
-| 8 | LCD application on top of the GPIO driver | [embedded-linux 07](../embedded-linux/07-lcd-16x2-application/README.md) | [L7](#l7--lcd-16x2-on-your-gpio-driver) |
+| 5 | Device tree from scratch: node syntax and properties, `compatible`; kernel APIs to process DT nodes (`of_match_table`, `of_property_read_*` / `device_property_read_*`); device instantiation through DT nodes; **overlays and testing overlays via U-Boot** | [06](../linux-device-drivers/06-device-model-and-device-tree/README.md), [embedded-linux 03](../embedded-linux/03-device-tree-and-overlays/README.md) | [L5](#l5--pcd_dt-the-same-devices-described-by-device-tree) |
+| 5a | **Kernel synchronisation services: mutexes and spinlocks** (protecting the pcd devices from concurrent access) | [03 Kernel synchronisation](../linux-device-drivers/03-kernel-synchronization/README.md) | [L3](#l3--pcd_n-n-devices-one-driver) (locking part) |
+| 6 | Linux device model and sysfs: kobjects, `DEVICE_ATTR`, `show`/`store`, attribute groups | [05 sysfs, procfs and debugfs](../linux-device-drivers/05-sysfs-procfs-debugfs/README.md) | L5 (attributes) |
+| 7 | Linux GPIO subsystem and pinctrl subsystem: pin groups and functions, the gpiod consumer API, GPIOs from DT | [07 GPIO, I2C and SPI drivers](../linux-device-drivers/07-gpio-i2c-spi-drivers/README.md) | [L6](#l6--gpio_sysfs-a-gpio-driver-with-sysfs-control) |
+| 8 | LCD application on top of the GPIO driver | [embedded-linux 10](../embedded-linux/10-lcd-16x2-application/README.md) | [L7](#l7--lcd-16x2-on-your-gpio-driver) |
 
 **Beyond LDD1** (the handbook covers these too; do them after the labs):
-[03 kernel synchronisation](../linux-device-drivers/03-kernel-synchronization/README.md),
 [04 interrupts, timers, deferred work](../linux-device-drivers/04-interrupts-timers-and-deferred-work/README.md),
 [08 DMA and mmap](../linux-device-drivers/08-dma-and-mmap/README.md),
 [09 kernel debugging and tracing](../linux-device-drivers/09-kernel-debugging-and-tracing/README.md).
@@ -44,6 +43,9 @@ them). Every other section has two parts here:
 | Boot config / overlays | `uEnv.txt`, `cape_universal` | `extlinux.conf`, `fdtoverlays` |
 | GPIO from user space | `/sys/class/gpio` | libgpiod (`/sys/class/gpio` is deprecated) |
 | `class_create` | `class_create(THIS_MODULE, name)` | `class_create(name)` (one argument since 6.4) |
+
+**Hardware for the labs:** USB-UART 3.3 V cable, micro SD card + reader,
+16x2 LCD + 10 kΩ potentiometer, LEDs, jumper wires, breadboard.
 
 ## Labs
 
@@ -79,6 +81,11 @@ Four devices with different sizes and permissions (RDONLY, WRONLY, RDWR),
 private data per device found with `container_of`. **Accept:** writing to the
 read-only device fails with `-EPERM`; each device keeps its own data; one
 `cdev_add` per device or one for the range — explain your choice.
+**Locking (course: kernel synchronisation):** run 8 processes that read and
+write the same device at once; protect each device's buffer with a `mutex`
+(the paths can sleep in `copy_*_user`) and a global open-count with a
+`spinlock`. Show the corruption without the locks, then prove it gone; explain
+why the buffer needs a mutex and not a spinlock.
 
 ### L4 — pcd_platform: platform devices and a platform driver
 A "setup" module registers platform devices with platform data (size,
@@ -95,6 +102,16 @@ both DT and platform-data matching and exposes `max_size` and `serial_number`
 as sysfs attributes (writable `max_size`). **Accept:** the overlay loads from
 `extlinux.conf`; `/sys/bus/platform/devices/*/max_size` reads and writes;
 removing a node from the overlay removes that device.
+**Testing the overlay from U-Boot (as in the course):** stop autoboot and apply
+it by hand before booting:
+```
+load mmc 1:1 ${fdt_addr_r} k3-j721e-beagleboneai64.dtb
+fdt addr ${fdt_addr_r}; fdt resize 8192
+load mmc 1:1 ${loadaddr} overlays/pcd.dtbo; fdt apply ${loadaddr}
+fdt print /pcdev-1          # the node is in the tree before Linux starts
+load mmc 1:1 ${kernel_addr_r} Image; booti ${kernel_addr_r} - ${fdt_addr_r}
+```
+(Partition, file names and paths depend on your image; check with `ls mmc 1:1`.)
 
 ### L6 — gpio_sysfs: a GPIO driver with sysfs control
 A platform driver bound by an overlay that lists several header GPIOs
@@ -104,7 +121,7 @@ consumer API. **Accept:** `echo out > direction; echo 1 > value` lights an
 LED; reading `value` follows a button; invalid input returns `-EINVAL`.
 
 ### L7 — LCD 16x2 on your GPIO driver
-Port the [embedded-linux 07](../embedded-linux/07-lcd-16x2-application/README.md)
+Port the [embedded-linux 10](../embedded-linux/10-lcd-16x2-application/README.md)
 LCD program to drive the pins through your L6 sysfs attributes, then (stretch)
 move the LCD protocol into the kernel as a char driver: `write()` prints text,
 an `ioctl` clears and positions the cursor. **Accept:** both versions show IP

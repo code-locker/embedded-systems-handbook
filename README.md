@@ -83,7 +83,7 @@ More in [docs/SETUP.md](docs/SETUP.md).
 ├── linux-device-drivers/    00-kernel-module-basics … 09-kernel-debugging-and-tracing
 ├── gstreamer/
 │   ├── 00-concepts … 14-embedded-tda4vm
-├── embedded-linux/          00-boot-sequence … 07-lcd-16x2-application (board labs)
+├── embedded-linux/          00-boot-sequence … 10-lcd-16x2-application (board labs)
 ├── ldd1/                    FastBit LDD1 course map + driver labs L1–L7
 ├── robotics/
 │   ├── ros2/                NN-lessons, ws/ (your packages), upstream/ (course repo, ignored)
@@ -91,6 +91,7 @@ More in [docs/SETUP.md](docs/SETUP.md).
 │   └── microduck/           learning/ (the course, yours), upstream/ (pollen-robotics, ignored)
 ├── scripts/run-all.sh
 ├── scripts/sync-upstream.sh clone / fast-forward every track's upstream/ repos
+├── scripts/fetch-videos.sh  download course playlists into ignored <track>/videos/
 ├── skills/                  Claude skills for maintaining this repo (.claude/skills -> skills/)
 └── Makefile                 builds every .c/.cpp as its own program into build/
 ```

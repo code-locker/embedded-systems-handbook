@@ -32,7 +32,8 @@ board workspace, where board-side lab code lives. Order across all tracks:
   a new track also goes into `docs/MASTER_ROADMAP.md`.
 - `robotics/*/upstream/` are pristine clones of upstream repos made by
   `scripts/sync-upstream.sh` (listed in `<track>/upstream.list`): never edit or
-  commit them, and never commit course videos (link them).
+  commit them, and never commit course videos (`scripts/fetch-videos.sh` puts
+  offline copies in the git-ignored `<track>/videos/`).
 - Never commit `build/`, generated files or kernel build outputs (`*.ko`, `*.mod*`, `*.cmd`).
 
 ## Workflow

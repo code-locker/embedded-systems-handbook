@@ -1,7 +1,7 @@
-# Embedded Linux · 07 — Project: a 16x2 character LCD driven over GPIO
+# Embedded Linux · 10 — Project: a 16x2 character LCD driven over GPIO
 
 ## What and why
-Drive an HD44780 16x2 LCD in **4-bit mode** with 6 GPIOs (RS, E, D4–D7), RW tied to ground (write-only, so the 5 V LCD never drives the board's 3.3 V pins). Implement the init sequence with its timing, `lcd_cmd`, `lcd_write_char`, cursor positioning, and a demo that shows the board's IP address and CPU temperature.
+Drive an HD44780 16x2 LCD in **4-bit mode** with 6 GPIOs (RS, E, D4–D7), RW tied to ground (write-only, so the 5 V LCD never drives the board's 3.3 V pins), and a 10 kΩ potentiometer on V0 for contrast. Implement the init sequence with its timing, `lcd_cmd`, `lcd_write_char`, cursor positioning, and a demo that shows the board's IP address and CPU temperature.
 
 Do it twice: here in user space with libgpiod, and later through your own kernel driver in [ldd1 lab 06](../../ldd1/README.md#labs).
 

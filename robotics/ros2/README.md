@@ -12,6 +12,8 @@ robotics/ros2/
 ├── README.md        this file: the order to follow
 ├── NN-topic/        one lesson per folder: what to watch, why, hands-on, board lab, recall card
 ├── ws/              YOUR colcon workspace (tracked): ws/src/<your packages>
+├── videos.list      the playlist for scripts/fetch-videos.sh
+├── videos/          git-ignored: downloaded videos for offline viewing
 ├── upstream.list    the course repo to clone
 └── upstream/        git-ignored: ShawnHymel/introduction-to-ros, always latest, never edited
 ```
@@ -20,9 +22,10 @@ robotics/ros2/
 scripts/sync-upstream.sh robotics/ros2     # clone / fast-forward the course repo
 ```
 
-The videos are **linked, not downloaded**: they are DigiKey's copyrighted
-content, and video files do not belong in git. Watch them on YouTube (or save
-them offline in the YouTube app for personal viewing).
+**Offline videos.** `scripts/fetch-videos.sh robotics/ros2` downloads the whole
+playlist (720p, English subtitles) into `videos/` here, named `NN - <title>.mp4`
+in playlist order. The folder is git-ignored: the copies stay on your PC and
+are never pushed. Each lesson also links its video on YouTube.
 
 ## How to work through a lesson
 

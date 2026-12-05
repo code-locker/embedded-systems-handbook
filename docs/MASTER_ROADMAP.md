@@ -70,7 +70,7 @@ phase until you pass the previous phase's **gate**.
 | Lane | Do |
 |---|---|
 | main | DSA 00–04: foundations, pointers, memory, debugging, complexity |
-| side | Embedded Linux 00–01: boot sequence (BBB vs AI-64), serial console, U-Boot shell |
+| side | Embedded Linux 00–01: boot sequence, SoC tour and boot modes (BBB vs AI-64); serial console, U-Boot shell, `extlinux.conf`/`boot.scr` from scratch |
 
 **Gate:** you can draw a process's memory map and explain a segfault from a
 gdb backtrace; you can stop U-Boot on the board and boot the kernel by hand.
@@ -80,7 +80,7 @@ gdb backtrace; you can stop U-Boot on the board and boot the kernel by hand.
 | Lane | Do |
 |---|---|
 | main | DSA 05–08 (arrays → hashing); Linux internals 00–04 (syscalls, threads, races, mutexes, condvars) |
-| side | Embedded Linux 02–03: build U-Boot and the kernel from source; device tree and overlays |
+| side | Embedded Linux 02, 03, 05, 07: build U-Boot and the kernel; device tree, board files and overlays; flash and recover the eMMC; cross-compile and debug remotely with gdbserver from the IDE |
 
 **Gate:** milestone project 1 (container library under ASan) works; the board
 boots a kernel **you** built, with an overlay **you** wrote.
@@ -90,12 +90,13 @@ boots a kernel **you** built, with an overlay **you** wrote.
 | Lane | Do |
 |---|---|
 | main | Linux internals 05–16 (semaphores … RCU, all IPC, epoll, virtual memory, real time, zero-copy) |
-| side 1 | Embedded Linux 04–07: BusyBox rootfs over NFS, LEDs/GPIO with libgpiod, I2C/SPI/UART, the 16x2 LCD |
+| side 1 | Embedded Linux 04, 06, 08–10: networking + BusyBox rootfs over TFTP/NFS, Buildroot, LEDs/GPIO/7-segment, I2C tools + MPU-6050 tilt + EEPROM + SPI/UART, the 16x2 LCD |
 | side 2 | DSA 09–12 (trees), lighter pace |
 | start | GStreamer 00–05 (one session a week) |
 
 **Gate:** milestone 4 (multi-process sensor logger) clean under TSan; the LCD
-shows the board's IP and temperature from user space.
+shows the board's IP and temperature from user space; a Buildroot image you
+configured boots the board.
 
 ### Phase 3 — kernel drivers + LDD1 (weeks 16–24)
 
@@ -105,7 +106,7 @@ the matching [LDD1](../ldd1/README.md) lab on the board, lesson by lesson:
 | Weeks | Concepts | LDD1 course sections | Lab on the board |
 |---|---|---|---|
 | 16–17 | 00 module basics, 01 char devices | 1–3 | L1 hello, L2 pcd, L3 pcd_n |
-| 18 | 02 kernel memory, 03 synchronisation | (beyond) | add locking to L3; hammer it from threads |
+| 18 | 02 kernel memory, 03 synchronisation | 5a (mutex, spinlock) | L3 locking part: 8 processes hammer pcd_n |
 | 19–20 | 06 device model and device tree, 05 sysfs | 4–6 | L4 pcd_platform, L5 pcd_dt + attributes |
 | 21–22 | 07 GPIO/I2C/SPI, 04 interrupts | 7–8 | L6 gpio_sysfs, L7 LCD on your driver; button IRQ |
 | 23–24 | 08 DMA and mmap, 09 debugging and tracing | (beyond) | ftrace/trace-cmd your own drivers |

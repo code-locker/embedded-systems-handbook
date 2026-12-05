@@ -39,3 +39,6 @@ robotics/reinforcement-learning/work/**/runs/
 robotics/reinforcement-learning/work/**/checkpoints/
 robotics/reinforcement-learning/work/**/*.pt
 robotics/reinforcement-learning/work/**/*.zip
+
+# course videos downloaded by scripts/fetch-videos.sh (personal offline copies, never committed)
+robotics/*/videos/

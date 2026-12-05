@@ -155,9 +155,12 @@ alongside DSA phase 1 (see [MASTER_ROADMAP.md](MASTER_ROADMAP.md)).
 | [ ] | [02 Build U-Boot and the kernel from source](../embedded-linux/02-build-bootloader-and-kernel/README.md) | | | | | | |
 | [ ] | [03 Device tree, pinmux and overlays](../embedded-linux/03-device-tree-and-overlays/README.md) | | | | | | |
 | [ ] | [04 A root filesystem with BusyBox, booted over TFTP and NFS](../embedded-linux/04-rootfs-busybox-and-nfs/README.md) | | | | | | |
-| [ ] | [05 User space: LEDs and GPIO](../embedded-linux/05-userspace-leds-and-gpio/README.md) | | | | | | |
-| [ ] | [06 User space: I2C, SPI and UART](../embedded-linux/06-userspace-i2c-spi-uart/README.md) | | | | | | |
-| [ ] | [07 Project: a 16x2 character LCD driven over GPIO](../embedded-linux/07-lcd-16x2-application/README.md) | | | | | | |
+| [ ] | [05 eMMC: flash a new Debian image and boot from it](../embedded-linux/05-emmc-flashing-and-os-update/README.md) | | | | | | |
+| [ ] | [06 Buildroot: a whole system image from one command](../embedded-linux/06-buildroot/README.md) | | | | | | |
+| [ ] | [07 Cross development and remote debugging from an IDE](../embedded-linux/07-cross-development-and-remote-debugging/README.md) | | | | | | |
+| [ ] | [08 User space: LEDs, GPIO and a 7-segment display](../embedded-linux/08-userspace-leds-gpio-and-7-segment/README.md) | | | | | | |
+| [ ] | [09 User space: I2C (MPU-6050, EEPROM), SPI and UART](../embedded-linux/09-userspace-i2c-mpu6050-eeprom-spi-uart/README.md) | | | | | | |
+| [ ] | [10 Project: a 16x2 character LCD driven over GPIO](../embedded-linux/10-lcd-16x2-application/README.md) | | | | | | |
 
 ## Track F — LDD1 (FastBit course labs)
 

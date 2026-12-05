@@ -102,4 +102,4 @@ A track that studies someone else's repo lists it in `<track>/upstream.list`.
 `scripts/sync-upstream.sh <track>` clones it into `<track>/upstream/`, which is
 git-ignored, and fast-forwards it to the latest upstream commit on every run.
 Nothing in `upstream/` is edited or committed; your work lives next to it
-(`ws/`, `work/`, `learning/`). Videos are linked, never downloaded into the repo.
+(`ws/`, `work/`, `learning/`). Course videos are linked from lessons; `scripts/fetch-videos.sh` keeps offline copies in the git-ignored `<track>/videos/`.

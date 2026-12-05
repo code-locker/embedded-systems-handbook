@@ -1,4 +1,4 @@
-# Embedded Linux · 05 — User space: LEDs and GPIO
+# Embedded Linux · 08 — User space: LEDs, GPIO and a 7-segment display
 
 ## What and why
 Most hardware can be driven without writing a driver. LEDs: `/sys/class/leds/<name>/{brightness,trigger}` (try the `heartbeat` and `timer` triggers). GPIO: the old `/sys/class/gpio` interface is **deprecated**; use the GPIO character device through **libgpiod** (`gpiodetect`, `gpioinfo`, `gpioset`, `gpioget`, `gpiomon`) and its C API.
@@ -12,12 +12,15 @@ Put lab code in the [beaglebone-ai64](https://github.com/code-locker/beaglebone-
 repo as an application (`./scripts/new-app.sh <name> --no-kernel` for
 user-space labs) so it is cross-built and deployed with that repo's scripts.
 
+4. **7-segment display.** Drive a common-cathode (or common-anode) display: 7 segment GPIOs through resistors, a segment lookup table (`0x3F` = "0" for segments a–g), and a counter from 0 to 9. For two digits, multiplex: drive the digit-select pins with transistors and switch digits fast enough (≥ 100 Hz per digit) that both look lit. Measure the flicker on a loaded system and explain it with [linux-internals 15](../../linux-internals/15-scheduling-and-real-time/README.md).
+
 ## Remember forever
 ```
 LEDs: /sys/class/leds/X/brightness, trigger (none|heartbeat|timer)
 GPIO: /dev/gpiochipN via libgpiod; /sys/class/gpio is deprecated
 gpioinfo / gpioset chip line=1 / gpiomon (edge events)
 AI-64 header I/O is 3.3 V and not 5 V tolerant
+7-seg: one GPIO per segment + lookup table; multiplex digits ≥ 100 Hz each
 ```
 
 **Reference:** P8/P9 pinout PDF in beaglebone-ai64 `docs/upstream/TDA4VM-TRM/GPIO/`

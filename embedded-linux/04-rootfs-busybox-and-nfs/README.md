@@ -3,6 +3,10 @@
 ## What and why
 Build the smallest Linux userland that boots: BusyBox (static, cross-compiled for aarch64), `/etc/inittab`, an `rcS` that mounts `proc`, `sys`, `devtmpfs`, and a shell on the serial console. Then boot the kernel over TFTP with the root filesystem on NFS from your PC, so a rebuild needs no SD card shuffle.
 
+### Networking first
+
+TFTP and NFS boot need a working network between the PC and the board. Set it up and understand it: a static IP on both ends (or DHCP reservation), `ip addr`/`ip route`, `ssh`/`scp` with keys, and internet access for the board through the PC (USB networking or Ethernet with NAT: `sysctl net.ipv4.ip_forward=1` plus an `iptables`/`nft` masquerade rule) when there is no router.
+
 ## Labs (on the BeagleBone AI-64)
 1. Build BusyBox (`make defconfig`, enable static, `make CROSS_COMPILE=... install CONFIG_PREFIX=rootfs`), add `/dev`, `/proc`, `/sys`, `/etc/inittab`, `/etc/init.d/rcS`.
 2. Boot it with root on NFS using [TFTP-BOOT.md](https://github.com/code-locker/beaglebone-ai64/blob/develop/docs/build/TFTP-BOOT.md) and `root=/dev/nfs nfsroot=<pc-ip>:<path>,v3 ip=dhcp`.

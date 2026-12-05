@@ -15,6 +15,8 @@ robotics/reinforcement-learning/
 ├── README.md        this file
 ├── NN-topic/        one lesson per folder
 ├── work/            YOUR notebooks, envs and firmware (tracked)
+├── videos.list      the playlist for scripts/fetch-videos.sh
+├── videos/          git-ignored: downloaded videos for offline viewing
 ├── upstream.list    the course repo to clone
 └── upstream/        git-ignored: ShawnHymel/reinforcement-learning-for-robotics, latest, never edited
 ```
@@ -23,7 +25,10 @@ robotics/reinforcement-learning/
 scripts/sync-upstream.sh robotics/reinforcement-learning
 ```
 
-Videos are linked, not downloaded (copyright; video files do not belong in git).
+**Offline videos.** `scripts/fetch-videos.sh robotics/reinforcement-learning` downloads the whole
+playlist (720p, English subtitles) into `videos/` here, named `NN - <title>.mp4`
+in playlist order. The folder is git-ignored: the copies stay on your PC and
+are never pushed. Each lesson also links its video on YouTube.
 
 ## Lessons
 
